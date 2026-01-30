@@ -1,0 +1,33 @@
+
+
+
+%% Model V7 (Evaluation of Different Filter Steps)
+% A (done): Multisegmented + detrend
+% B (done): Multisegmented + detrend (shuffled)
+% C (done): Old partitioning
+% D (done): Old partitioning + detrend
+% E (done): Multisegmentation + detrend + denoise
+% F (done): Multisegmentation + detrend + denoise (shuffled)
+% G (done): Multisegmentation + detrend + denoise (not time fixed)
+% H (done): Multisegmentation + detrend + denoise (256 Hz sampling rate)
+% I (done): Multisegmentation + detrend + denoise (128 Hz sampling rate)
+
+
+Model_L={'Model_V7_E_6';...
+    'Model_V7_I_6';...
+    'Model_V7_H_6'};...
+    Txt={'fs = 64Hz';...
+    'fs = 128Hz';...
+    'fs = 256Hz'
+    };
+
+Title="Effect of sampel (fs) rate";
+
+stories ={'funny';...
+    'fantasy';...
+    'boring';...
+    'realistic';...
+    'adventure';...
+    'boring2 '};
+
+clors_index=[4,6,7];

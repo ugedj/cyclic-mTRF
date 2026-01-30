@@ -1,0 +1,36 @@
+
+
+
+%% Model V7 (Evaluation of Different Filter Steps)
+% A (done): Multisegmented + detrend
+% B (done): Multisegmented + detrend (shuffled)
+% C (done): Old partitioning
+% D (done): Old partitioning + detrend
+% E (done): Multisegmentation + detrend + denoise
+% F (done): Multisegmentation + detrend + denoise (shuffled)
+% G (done): Multisegmentation + detrend + denoise (not time fixed)
+% H (done): Multisegmentation + detrend + denoise (256 Hz sampling rate)
+% I (done): Multisegmentation + detrend + denoise (128 Hz sampling rate)
+
+
+Model_L={'Model_V7_E_8';...
+    'Model_V7_F_8';...
+    'Model_V7_E_10';...
+    'Model_V7_F_10'};...
+    Txt={'k = 7';...
+    'k = 7(shuffled)';...
+    'k = 9'
+    'k = 9(shuffled)'
+    };
+
+Title="Effect of the number of the folds";
+
+stories ={'funny';...
+    'fantasy';...
+    'boring';...
+    'realistic';...
+    'adventure';...
+    'boring2 '};
+
+clors_index=[2,2,3,3];
+clors_index_scale=[1,0.4,1,0.4]
