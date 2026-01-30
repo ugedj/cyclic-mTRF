@@ -1,0 +1,19 @@
+
+
+
+path_in='..\..\Data\EEG\CND_512';
+path_out='';
+
+fout=256
+
+files=dir(path_in)
+
+files=fiels(contains({files.name},'.mat'))
+
+for f = files.'
+    load([path_in '\' f.name] )
+
+    for i =1:size(neural.data,2)
+        neural.data{i} = downsample(neural.data{i},neural.fs/fout);
+    end
+end
