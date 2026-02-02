@@ -31,3 +31,4 @@ Data/EEG/EEG_filterd/*.set
 Data/EEG/Raw_Unprocessed_EEG_sets/*.fdt
 Data/EEG/Raw_Unprocessed_EEG_sets/*.set
 Data/Raw_Data/Raw_Unprocessed_EEG/Sub28.bdf
+Data/Raw_Data/Raw_Unprocessed_EEG/Sub29.bdf
