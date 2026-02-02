@@ -22,6 +22,7 @@ libs/eeglab/CONTRIBUTING.md
 libs/eeglab/eeglab.m
 libs/eeglab/LICENSE
 
+%% ignore data
 Data/EEG/CND/*.mat
 Data/EEG/CND_ICA/*.mat
 Data/EEG/CND_raw/*.mat
@@ -30,6 +31,4 @@ Data/EEG/EEG_filterd/*.set
 
 Data/EEG/Raw_Unprocessed_EEG_sets/*.fdt
 Data/EEG/Raw_Unprocessed_EEG_sets/*.set
-Data/Raw_Data/Raw_Unprocessed_EEG/Sub28.bdf
-Data/Raw_Data/Raw_Unprocessed_EEG/Sub29.bdf
-Data/Raw_Data/Raw_Unprocessed_EEG/Sub30.bdf
+Data/Raw_Data/Raw_Unprocessed_EEG/*.bdf
