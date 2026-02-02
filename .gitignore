@@ -22,4 +22,4 @@ libs/eeglab/CONTRIBUTING.md
 libs/eeglab/eeglab.m
 libs/eeglab/LICENSE
 
-Data/EEG/CND/Sub1.mat
+Data/EEG/CND/*.mat
