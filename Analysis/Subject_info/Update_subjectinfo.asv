@@ -34,16 +34,16 @@ opts.VariableTypes = ["string", "double", "string", "string", "string",...
                        "double", "double", "string", "string"];
 
 % Import the data
-QuestionnaireResponses = readtable("..\..\Data\Raw_Data\Questionnaire Responses.xlsx",...
+QuestionnaireResponses = readtable("..\..\Data\Raw_Data\QuestionnaireResponses.xlsx",...
                             opts, "UseExcel", false);
 
 Sub=0;
-%% Importing the data from the prescreening questionnaire 
+%% Importing the data from the prescreening questionnaire (multiple lines per participant)
 for i=1:size(QuestionnaireResponses,1)
 
     if ~ismissing(QuestionnaireResponses(i,1).ParticipantID)
-        Sub=QuestionnaireResponses(i,1).ParticipantID{1}
-        Sub=str2num(Sub(4:end))
+        Sub=QuestionnaireResponses(i,1).ParticipantID{1};
+        Sub=str2num(Sub(4:end));
         ID=sprintf( 'S%03d', Sub );
         PI.(ID)=struct();
         PI.(ID).ParticipantID=QuestionnaireResponses(i,1).ParticipantID;
@@ -113,7 +113,7 @@ VariableTypes.TROG_2 = ["string", "double", "double", "double", "string",...
                         "double", "double", "double", "string", "string",...
                         "string", "string", "string", "string", "string",...
                         "string", "string", "string", "string", "string",...
-                        "string", "string", "string", "string", "string",
+                        "string", "string", "string", "string", "string",...
                         "string", "string", "string", "string"];
 DataRange.TROG_2 = "A2:AC128";
 
@@ -177,15 +177,15 @@ for j= 1:size(Sheets,2)
 
     % Import the data
     QuestionnaireResponses = ...
-        readtable("..\..\Data\Raw_Data\Questionnaire Responses.xlsx",...
+        readtable("..\..\Data\Raw_Data\QuestionnaireResponses.xlsx",...
         opts, "UseExcel", false);
 
     Sub=0;
     for i=1:size(QuestionnaireResponses,1)
 
         if ~ismissing(QuestionnaireResponses(i,1).Participant)
-              Sub=QuestionnaireResponses(i,1).ParticipantID{1}
-        Sub=str2num(Sub(4:end))
+            Sub=QuestionnaireResponses(i,1).Participant{1};
+            Sub=str2num(Sub(4:end));
             ID=sprintf( 'S%03d', Sub );
             if strcmp(QuestionnaireResponses(i,1).Participant,PI.(ID).ParticipantID)
                 PI.(ID).(Sheets_name{j})=struct();
