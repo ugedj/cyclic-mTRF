@@ -3,7 +3,7 @@ clc
 
 %% subjectlist
 global Sub;
-Sub=[1:5,7:13,15:27];  % List of subect to be preproceed   
+Sub=[28,29,30];  % List of subect to be preproceed   
 
 
 %% step1 (setup the libaries)
