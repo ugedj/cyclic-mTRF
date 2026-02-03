@@ -33,7 +33,5 @@ Data/EEG/Raw_Unprocessed_EEG_sets/*.fdt
 Data/EEG/Raw_Unprocessed_EEG_sets/*.set
 Data/Raw_Data/Raw_Unprocessed_EEG/*.bdf
 Data/PI.mat
-Data/Raw_Data/Questionnaire Responses.xlsx
-Data/Raw_Data/Questionnaire Responses.xlsx
-Data/Raw_Data/Questionnaire Responses.xlsx
-Data/Raw_Data/Questionnaire Responses.xlsx
+Data/Raw_Data/Questionnaire\ Responses.xlsx
+
