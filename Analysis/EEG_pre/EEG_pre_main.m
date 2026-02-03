@@ -3,10 +3,8 @@ clc
 
 %% subjectlist
 global Sub;
-Sub=[1:5,7:13,15:27];  % S014 has no recored EEG 
-                       % S06 has only THree stories
-                       % 
-Sub=[5,7,8,11,12,13,18 ];  % potential trigger probelm IDS 
+Sub=[1:5,7:13,15:27];  % List of subect to be preproceed   
+
 
 %% step1 (setup the libaries)
 
@@ -21,7 +19,7 @@ run addPathDependencies.m
   run EEG_filtering.m
 %% step 3.2 downsampel 
 
-%run kddownsampel
+run kddownsampel
 
 
 

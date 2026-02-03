@@ -24,7 +24,7 @@ Warnings:
 
 
 
-To save space, some libraries and the  have been compressed.
+To save space, some libraries and the have been compressed.
 
 Please extract them locally before running the scripts.
 
@@ -57,4 +57,46 @@ The repository is structured into 4 folders
 \* libs
 
 \* paradigm
+
+
+
+————————————————————————————————————————————————————————————————————————————————————————————————————
+
+Analysis of new data
+
+
+
+1\. 	Copy the raw data into the folder ‘\\Data\\Raw\_Data\\Raw\_Unprocessed\_EEG.’ Currently, only
+
+&nbsp;	BioSemi (.bdf) files are supported; however, since the preprocessing uses the 	EEGLAB 
+
+&nbsp;	toolbox, it is possible to amend this. 
+
+&nbsp;	The data is expected to be labeled 'SubX.bdf' with X corresponding to the number of the subject 
+
+2\.	Entering the subjects' metadata:
+
+&nbsp;	Metadata might be specific to your study. The provided code should only be considered an 
+
+&nbsp;	example and likely needs to be modified. Please consider limiting the subject metadata to 
+
+&nbsp;	necessary and small datasets in order to avoid slowing down the analysis. 
+
+&nbsp;	2.1
+
+&nbsp;	-	
+
+3\.	EEG pre-processing 
+
+4\.	Pre-processing the stimuli 
+
+5\. 	Configuring the models 	
+
+6\.
+
+
+
+
+
+
 
