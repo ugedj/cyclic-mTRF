@@ -1,9 +1,5 @@
-paradigm/PsychoPy_Code_audio_presentation/story-tone/adventure-story-tone_mono/adventure-story-tone_mono.wav
-paradigm/PsychoPy_Code_audio_presentation/story-tone/boring-story-2-tone_mono/boring-story-2-tone_mono.wav
-paradigm/PsychoPy_Code_audio_presentation/story-tone/boring-story-tone_mono/boring-story-tone_mono.wav
-paradigm/PsychoPy_Code_audio_presentation/story-tone/fantasy-story-tone_mono/fantasy-story-tone_mono.wav
-paradigm/PsychoPy_Code_audio_presentation/story-tone/funny-story-tone_mono/funny-story-tone_mono.wav
-paradigm/PsychoPy_Code_audio_presentation/story-tone/realistic-story-tone_mono/realistic-story-tone_mono.wav
+paradigm/PsychoPy_Code_audio_presentation/*.wav
+
 libs/eeglab/CODE_OF_CONDUCT.md
 libs/eeglab/Contents.m
 libs/eeglab/eeglab.prj
@@ -38,3 +34,5 @@ Data\Raw_Data\*Responses.xlsx
 Data/Raw_Data/Questionnaire Responses.xlsx
 Data/Raw_Data/QuestionnaireResponses.xlsx
 Data/Raw_Data/TriggerFix.xlsx
+
+*.asv
