@@ -4,34 +4,60 @@
 % * Bandpassi filtering filtering (1-8 Hz etc)
 % * downsampleing
 % KD 14.07.2025
+global EEG_filtering_settings_config conf_filt Sub rawEEGPath_filterd parpoolsize EEG_target_event
+
+%% Preprocess EEG - Natural speech listening experiment
+try
+    pool=parpool('Processes',parpoolsize)   % suffer stories
+catch
+    delete(gcp('nocreate'))
+    pool=parpool('Processes',parpoolsize)
+end
+
 close all
 % load settings
-global filer_settings 
-temp_path=['settings\'  filer_settings '.m'];
-run(temp_path)
-global conf_filt
+
+
+%% load settings
+
+try
+
+    run(['settings\' EEG_filtering_settings_config '.m'])
+    if strcmp (EEG_filtering_settings_config ,'EEG_filtering_settings_default')
+        disp(sprintf(['[' 8 'Warning]' 8 ': No custom trigger fixing specified. Proceeding with:' ...
+            ' <strong>"[' 8 'trigger_fix_default.m]' 8 ...
+            '"</strong>. Please create it if\n necessary. Analysis will'...
+            ' proceed with the default settings,\n  which might not'...
+            ' be appropriate for your data sets.']));
+
+    end
+catch
+    disp(sprintf(['[' 8 'Warning]' 8 ': Could not locate <strong>"[' 8 ...
+        trigger_fix_config '.m]' 8 ...
+        '"</strong>. Please create it if\n necessary. Analysis will'...
+        ' proceed with the default settings,\n  which might not'...
+        ' be appropriate for your data sets.']));
+        run(['settings\EEG_filtering_settings_default.m'])
+end
+
+
 
 % check antialiasing 
 if conf_filt.downFs < conf_filt.bandpassFilterRange(2)*2
     disp(['Warning: Be careful. The low-pass filter should use a cut-off' ...
         ' frequency smaller than downFs/2'])
 end
-global Sub
-global rawEEGPath_filterd;
-%% Preprocess EEG - Natural speech listening experiment
-try
-    pool=parpool('Processes',9)   % suffer stories
-catch
-    delete(gcp('nocreate'))
-    pool=parpool('Processes',9)
-end
+
+
 conf_filtt=conf_filt;
-Subt=Sub
-rawEEGPath_filterdt=rawEEGPath_filterd
+Subt=Sub;
+rawEEGPath_filterdt=rawEEGPath_filterd;
+EEG_target_eventt=EEG_target_event;
+
 parfor iiSubt = 1:size(Sub,2)
     iiSub=Subt(iiSubt)
     % Loading EEG data
-     %clear EEG    
+   
     % load set file for this subject
     setName = [rawEEGPath_sets,'/Sub',num2str(iiSub),'.set']; 
     disp(['Loading EEG data: ',setName])
@@ -40,7 +66,7 @@ parfor iiSubt = 1:size(Sub,2)
     EEG.filter_conf= conf_filtt;
 
     % Remove everything up to 2s before the first audio file starts
-    EEG = pop_rmdat( EEG, {'condition 32'},[-2 Inf] ,0);
+    EEG = pop_rmdat( EEG, {EEG_target_eventt},[-2 Inf] ,0);
     EEG = pop_chanedit(EEG, 'lookup',conf_filtt.Chanloc_path);
     
 
@@ -64,18 +90,11 @@ parfor iiSubt = 1:size(Sub,2)
     %% Re-referencing EEG data
     EEG = pop_reref( EEG, conf_filtt.reRefType);
     
-    %% Replacing bad channels 
-        % tbd
-    %% ICA (not tested)
-    %      EEG = pop_runica(EEG, 'icatype', 'picard', 'maxiter',500);
-    %      EEG = pop_iclabel(EEG, 'default');
-    %      EEG = pop_icflag(EEG, [NaN NaN;NaN NaN;0.9 1;NaN NaN;NaN NaN;NaN NaN;NaN NaN]);
-    %      EEG = pop_subcomp( EEG, [], 0);
-
-   
+  
    if isfield(conf_filtt,'rawEEGPath_filterd')
-    pop_saveset(EEG,'filepath',conf_filtt.rawEEGPath_filterd,'filename',['Sub' int2str(iiSub) '.set']);
+     pop_saveset(EEG,'filepath',conf_filtt.rawEEGPath_filterd,'filename',['Sub' int2str(iiSub) '.set']);
    else
-       pop_saveset(EEG,'filepath',rawEEGPath_filterdt,'filename',['Sub' int2str(iiSub) '.set']);
+     pop_saveset(EEG,'filepath',rawEEGPath_filterdt,'filename',['Sub' int2str(iiSub) '.set']);
    end
 end
+delete(gcp('nocreate'));

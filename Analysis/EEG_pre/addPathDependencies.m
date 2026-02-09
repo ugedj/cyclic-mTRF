@@ -1,32 +1,25 @@
 %% step 1  (addPathDependencies.m)
-%This script sets up the necessary libraries and defines the path to the 
+%This script sets up the necessary libraries and defines the path to the
 % data and also lods the participant information.
-% KD 07.07.2025 
-%% Paths
-% Restoring MATLAB to its default path settings.
-%restoredefaultpath
-% library_path 
-lib_path='../../libs';
-% data_path 
-global rawEEGPath;
-rawEEGPath = '..\..\Data\Raw_Data\Raw_Unprocessed_EEG';
-global rawEEGPath_sets;
-rawEEGPath_sets = '../../Data/EEG/Raw_Unprocessed_EEG_sets';
-global rawEEGPath_filterd
-rawEEGPath_filterd = '../../Data/EEG/EEG_filterd';
+% KD 07.07.2025
+restoredefaultpath()
+%% loading configs
+try
+    run config.m
+catch
+    disp(sprintf(['[' 8 'Warning]' 8 ': Could not locate <strong>"[' 8 'config.m]' 8 ...
+        '"</strong>. Please create it if\n necessary. Analysis will'...
+        ' proceed with the default settings,\n  which might not'...
+        ' be appropriate for your data sets.']));
+    run config_defaults
+end
 
-global rawAudioPath
-rawAudioPath= '../../paradigm/PsychoPy_Code_audio_presentation/' ;
-
-global EEGPath_dataCND
-EEGPath_dataCND = '../../Data/EEG/CND';
-
-%% loading subject info 
+%% loading subject info
 global PI
 load('../../Data/PI.mat')
 
-%% loading libaries 
-
+%% loading libaries
+global lib_path
 addpath (strcat(lib_path, '/cnsp_utils'))
 addpath (strcat(lib_path, '/cnsp_utils/cnd'))
 addpath (strcat(lib_path, '/mTRF-Toolbox/mtrf'))
@@ -46,7 +39,6 @@ addpath (strcat(lib_path, '/eeglab/functions/guifunc'))
 addpath (strcat(lib_path, '/eeglab/functions/sigprocfunc'))
 addpath (strcat(lib_path, '/eeglab/functions'))
 addpath (strcat(lib_path, '/eeglab/functions/adminfunc'))
-
-clear lib_path
+addpath functions\
 
 eeglab nogui;

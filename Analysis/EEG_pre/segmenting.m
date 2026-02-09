@@ -1,26 +1,44 @@
 %% segmenting.m
 % *** Step 4 ***
-%separates the different stories and formates the neural data to be 
-%compatible with the m-TRF library 
+%separates the different stories and formates the neural data to be
+%compatible with the m-TRF library
 % KD 14.07.2025
 clear variables
 close all
-Number=0
+Number=0;
 log={};
-% load settings
-global segmenting_settings
-global Sub
-global conf_segmenting
-global rawAudioPath
-global rawEEGPath_filterd
-global EEGPath_dataCND
+global Sub conf_segmenting rawAudioPath ...
+    rawEEGPath_filterd EEGPath_dataCND segmenting_settings_config
+%% load settings
 
-temp_path=['settings\'  segmenting_settings '.m'];
-run(temp_path)
+
+try
+
+    run(['settings\' segmenting_settings_config '.m'])
+    if strcmp (segmenting_settings_config ,'segmenting_default')
+        disp(sprintf(['[' 8 'Warning]' 8 ': No custom trigger fixing specified. Proceeding with:' ...
+            ' <strong>"[' 8 'trigger_fix_default.m]' 8 ...
+            '"</strong>. Please create it if\n necessary. Analysis will'...
+            ' proceed with the default settings,\n  which might not'...
+            ' be appropriate for your data sets.']));
+
+    end
+catch
+    disp(sprintf(['[' 8 'Warning]' 8 ': Could not locate <strong>"[' 8 ...
+        segmenting_settings_config '.m]' 8 ...
+        '"</strong>. Please create it if\n necessary. Analysis will'...
+        ' proceed with the default settings,\n  which might not'...
+        ' be appropriate for your data sets.']));
+        run('settings\segmenting_default.m');
+end
+
+
+
 
 
 audioFiles = conf_segmenting.audiofiles;
 nAudioFiles = length(audioFiles);           % number of audio files
+
 
 % Get audio length and number
 audioLengths = zeros(nAudioFiles,1);
@@ -50,14 +68,14 @@ for iiSub = Sub                  % for each subject
     if ~isfield(conf_segmenting,'data_path')
         setName = [rawEEGPath_filterd,'/Sub',num2str(iiSub),'.set'];
 
-         disp(['Loading EEG data: ',setName])
+        disp(['Loading EEG data: ',setName])
         EEG = pop_loadset('filename',setName);
     else
         setName = [conf_segmenting.data_path,'/Sub',num2str(iiSub),'.set'];
-            disp(['Loading EEG data: ',setName])
-            EEG = pop_loadset('filename',setName);
-            % Remove everything up to 2s before the first audio file starts
-            EEG = pop_rmdat( EEG, {'condition 32'},[-2 Inf] ,0); 
+        disp(['Loading EEG data: ',setName])
+        EEG = pop_loadset('filename',setName);
+        % Remove everything up to 2s before the first audio file starts
+        EEG = pop_rmdat( EEG, {'condition 32'},[-2 Inf] ,0);
     end
 
 
@@ -122,7 +140,7 @@ for iiSub = Sub                  % for each subject
         shift=EEG.urevent(index_start(ii_story)).latency-EEG.event(trigsCode(ii_story)).latency-1;
         temp=find((index>=index_start(ii_story)).*(index<=index_end(ii_story)));
         temp2=[EEG.urevent(index(temp)).latency]-shift;
-        % observed time -expected time 
+        % observed time -expected time
         temp3=temp2-Trigger_times.(['S' num2str(ii_story)])*conf_segmenting.fsEEG;
         s=conf_segmenting.fsdown/conf_segmenting.fsEEG;
         temp4=round((temp3*s-floor(temp2(1)*s))/s);

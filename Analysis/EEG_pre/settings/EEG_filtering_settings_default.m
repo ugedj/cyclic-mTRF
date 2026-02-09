@@ -6,7 +6,7 @@ conf_filt=struct();
 conf_filt.name='EEG_filtering_settings_V1';
 
 
-conf_filt.reRefType = {'M1,''Mastoids'};  %reRefType = 'Avg'; % or 'Mastoids'
+conf_filt.reRefType = {'M1','M2'};  %reRefType = 'Avg'; % or 'Mastoids'
 
 %% 'filtfilthd' Zero-phase digital filtering with dfilt objects
 
@@ -18,6 +18,4 @@ conf_filt.method='reflect';
 
 %% Chanlocs
 conf_filt.Chanloc_path =  '../../libs/eeglab/plugins/dipfit/standard_BEM/elec/standard_1005.elc';
-
-
 conf_filt.downFs = 64; % Hz. *** fs/downFs must be an integer value ***
