@@ -1,5 +1,6 @@
 paradigm/PsychoPy_Code_audio_presentation/*.wav
-
+paradigm/PsychoPy_Code_audio_presentation/*/*.wav
+paradigm/PsychoPy_Code_audio_presentation/*/*/*.wav
 libs/eeglab/CODE_OF_CONDUCT.md
 libs/eeglab/Contents.m
 libs/eeglab/eeglab.prj
@@ -34,5 +35,8 @@ Data\Raw_Data\*Responses.xlsx
 Data/Raw_Data/Questionnaire Responses.xlsx
 Data/Raw_Data/QuestionnaireResponses.xlsx
 Data/Raw_Data/TriggerFix.xlsx
-
-*.asv
+*asv
+*/*asv
+*/*/*asv
+*/*/*/*asv
+*/*/*/*/*asv
