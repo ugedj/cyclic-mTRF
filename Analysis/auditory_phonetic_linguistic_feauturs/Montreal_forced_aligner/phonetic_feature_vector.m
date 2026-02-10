@@ -81,7 +81,7 @@ for  name=fiels
     stim.(['S' num2str(i)])=data.event;
 
 end
-save('Phon_featur_V1',"stim")
+save([path_out '\Phon_featur_V1'],"stim")
 
 
 
