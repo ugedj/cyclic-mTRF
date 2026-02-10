@@ -4,7 +4,7 @@ This document contains the analysis scripts used for the cyclic mTRF introduced 
 
 The code in here can be freely reused as long as it is for academic use, and the article is correctly
 
-cite.
+cited.
 
 
 
@@ -30,7 +30,7 @@ Please extract them locally before running the scripts.
 
 
 
-The folder does not contain any EEG or other identifiable data and should therefore be used only as an
+The Data folders do not contain any EEG or other identifiable data and can therefore only be used as an
 
 outline of analysis of your own data. If you have a reasonable need to access the actual EGG data,
 
@@ -78,33 +78,97 @@ Analysis of new data
 
  		Metadata might be specific to your study. The provided code should only be considered an
 
- 		example and likely needs to be modified. 
+ 		example and likely needs to be modified.
 
-&nbsp;		\*\*\*Warning:\*\*\*
+ 		\*\*\*Warning:\*\*\*
 
-&nbsp;		Please consider limiting the subject metadata to the necessary, small datasets to avoid slowing 
+ 		Please consider limiting the subject metadata to the necessary, small datasets to avoid slowing
 
-&nbsp;		the analysis.
+ 		down the analysis.
 
-&nbsp;		\*\*\*Steps:\*\*
+ 		\*\*\*Steps:\*\*
 
- 			2.1 Enter data into the Excel sheet '\\Data\\Raw\_DataQuestionnaireResponsesTemp.xlsx' 
+ 			2.1 Enter data into the Excel sheet '\\Data\\Raw\_DataQuestionnaireResponsesTemp.xlsx'
 
-&nbsp;		     	    for a template  
+ 		     	    for a template
 
-&nbsp;			2.2 Configure import script settings  '\\Analysis\\Subject\_info\\Settings'
+ 			2.2 Configure import script settings  '\\Analysis\\Subject\_info\\Settings'
 
-&nbsp;			2.3 Generate 'PI.mat'  by executing '\\Analysis\\Subject\_info\\Update\_subjectinfo.m' 
+ 			2.3 Generate 'PI.mat'  by executing '\\Analysis\\Subject\_info\\Update\_subjectinfo.m'
 
-3\.	\*\*\*\*EEG pre-processing\*\*\*
+3\.	\*\*\*\*Pre-processing the stimuli\*\*\*\*
 
-&nbsp;	EEG 
+ 	This folder stores the filtered EEG data from pre-processing of the stimuli.
+
+ 		\*\*\*Steps (extract the six stories of the original publication)\*\*\*:
+
+  			3.1.1 Go to the folder ‘\\paradigm\\PsychoPy\_Code\_audio\_presentation’ and extract all the zip files.
+
+   			3.1.2 execute’ \\paradigm\\PsychoPy\_Code\_audio\_presentation\\story-tone\\merge\_audio.m’
+
+ 		\*\*\*Steps (pre-processes of audio stimuli):\*\*\*
+
+&nbsp;   			3.2.1 For the \*\*\*spectrograms\*\*\*:
+
+&nbsp;   				3.2.1.1	Go to the folder :
+
+&nbsp;					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\auditory\_preprocessing”. 
+
+&nbsp;				3.2.1.2 Create and adjust ‘setting\\config.m’. Look at ‘setting\\default.m’ 
+
+&nbsp;					for a detailed description of the required parameters.
+
+&nbsp;				3.2.1.3	Execute the script ‘Spectrograms.m’. 
+
+&nbsp;			3.2.2 For the \*\*\*phonetic feature vectors\*\*\*:
+
+&nbsp;			      This description explains only how to convert the Montreal Forced Aligner output 
+
+&nbsp;			      to the correct data structure required for cyclic mTRF. Pleas reffer  to 
+
+&nbsp;			      “https://montreal-forced-aligner.readthedocs.io/en/latest/” for help with the actual 
+
+&nbsp;			      processing of the data
+
+&nbsp;			    	3.2.1.1	Go to the folder :
+
+ 					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\auditory\_preprocessing”.
 
 
 
-4\.	Pre-processing the stimuli
+ 		\*\*\*Notes on implementing your own representations of the stories\*\*\*
+
+ 
+
+4\.	\*\*\*\*EEG pre-processing\*\*\*
+
+ 		The EEG data processing is coordinated by the '\\Analysis\\EEG\_pre\\EEG\_pre\_main.m'  and various setting files
+
+ 		\*\*\*Steps:\*\*
+
+ 			4.1 Open the MATLAB script  EEG\_pre\_main.m
+
+ 			4.2 Select which subjects to be preprocessed. Not all subjects must be preprocessed
+
+ 			    at the same time
+
+ 			4.3 Execute ‘addPathDependencies.m’
+
+ 			    Warning: The script from GitHub comes only with zip-compressed versions of the
+
+ 			    libraries. Please expand them in the library folder before running.
+
+ 			4.4 Adjust the settings files
+
+
+
+
 
 5\. 	Configuring the models
 
-6\.
+ 
+
+
+
+6\.	Compare models
 

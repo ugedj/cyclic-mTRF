@@ -3,43 +3,43 @@
 
 clear all
 clc
-% lod
-phone_map=readtable(['..\..\..\Data\auditory_phonetic_linguistic_feauturs\',....
-                  'Montreal_forced_aligner\phon_mapping.txt']);
 
-temp=dir('..\..\..\Data\auditory_phonetic_linguistic_feauturs\Montreal_forced_aligner');
+run settings\default.m
+
+% loadingd
+phone_map=readtable(path_map);
+
+temp=dir(path);
 temp=temp(find([temp.isdir]));
-temp=temp(3:end)
-phones.map=phone_map
-phones.fs=100;
-words.fs=100;
+temp=temp(3:end);
+
 
 
 
 for story= {temp.name}
-    phones.map=phone_map
-    phones.fs=100;
-    words.fs=100;
-    path_var=fullfile(temp(1).folder,story)
-    folder=dir(path_var{1})
+    phones.map=phone_map;
+    phones.fs=  phones_c.fs;
+    words.fs=  words_c.fs;
+    path_var=fullfile(temp(1).folder,story);
+    folder=dir(path_var{1});
 
-    folder_temp=folder(find(contains({folder.name},'Grid.txt')))
-    path_var=fullfile( folder_temp.folder, folder_temp.name)
-    data=readtable(path_var)
+    folder_temp=folder(find(contains({folder.name},'Grid.txt')));
+    path_var=fullfile( folder_temp.folder, folder_temp.name);
+    data=readtable(path_var);
     words_raw=data(find(contains(data.TierName,'words')),:);
     phones_raw=data(find(contains(data.TierName,'phones')),:);
     name=split(folder_temp.name,'.');
-    name=name{1}
+    name=name{1};
 
-     folder_temp=folder(find(contains({folder.name},'phones_features.txt')))
-    path_var=fullfile( folder_temp.folder, folder_temp.name)
-    data=readtable(path_var)
-
-
+     folder_temp=folder(find(contains({folder.name},'phones_features.txt')));
+    path_var=fullfile( folder_temp.folder, folder_temp.name);
+    data=readtable(path_var);
 
 
 
-ledger= [phone_map.Var1].';
+
+
+    ledger= [phone_map.Var1].';
 
 
 
@@ -63,7 +63,26 @@ ledger= [phone_map.Var1].';
    end
    res.words=words;
    res.phones=phones;
-   save(['..\..\..\Data\auditory_phonetic_linguistic_feauturs\Montreal_forced_aligner\' name] ,"res")
-clear res words phones
+   save([path '\' name] ,"res")
+   clear res words phones
 end
+
+
+
+
+for  name=fiels
+    i=i+1;
+    data=load([path '\' name{1}]).res.phones;
+    if ~isfield(stim,'fs')
+    stim.fs=data.fs;
+    elseif   stim.fs~=data.fs
+        disp("warning")
+       
+    end
+    stim.(['S' num2str(i)])=data.event;
+
+end
+save('Phon_featur_V1',"stim")
+
+
 
