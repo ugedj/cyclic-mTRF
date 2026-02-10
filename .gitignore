@@ -44,3 +44,6 @@ Analysis/EEG_pre/fixTriggersandSave.asv
 Analysis/EEG_pre/fixTriggersandSave.asv
 *.asv
 Analysis/Subject_info/Update_subjectinfo.asv
+Data/auditory_phonetic_linguistic_feauturs/Sound_SPEC/*/*.mat
+Data/auditory_phonetic_linguistic_feauturs/Sound_SPEC/*.mat
+Data/auditory_phonetic_linguistic_feauturs/Montreal_forced_aligner/*.mat
