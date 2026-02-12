@@ -182,7 +182,7 @@ Analysis of new data
 
 &nbsp;				4.1.1 Open the MATLAB script  EEG\_pre\_main.m
 
- 				4.1.2 Create the "confing.m' file see  "confing\_temp.m'
+ 				4.1.2 Create the "confing.m' file, see  "confing\_default.m' and adjust settings appropriately 
 
  				4.1.3 Execute ‘addPathDependencies.m’
 
@@ -192,9 +192,9 @@ Analysis of new data
 
  			4.2 fixing trigger 
 
-&nbsp;				Adjust the config files
+&nbsp;				4.2.1 Create the "confing.m' file, see  "confing\_default.m' and adjust settings appropriately
 
- 				remove ironious trigger
+ 				4.1.1 remove ironious trigger
 
  				interpolate missing trigger
 
@@ -202,9 +202,9 @@ Analysis of new data
 
 &nbsp;				execute fileting
 
- 			4.6 segmenting
+ 			4.6 segmenting the data 
 
- 			4.7 ICA
+ 			4.7 running the ICAICA
 
 
 
