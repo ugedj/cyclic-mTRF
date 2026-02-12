@@ -1,5 +1,15 @@
-Analysis/EEG_pre/config.m
-Analysis/EEG_pre/settings/trigger_fix.m
+Analysis/EEG_pre/*
+
+!Analysis/EEG_pre/EEG_filtering.m 
+!Analysis/EEG_pre/addPathDependencies.m
+!Analysis/EEG_pre/fixTriggersandSave.m 
+!Analysis/EEG_pre/segmenting.m 
+!Analysis/EEG_pre/applyica.m  
+!Analysis/EEG_pre/config_defaults.m  
+!Analysis/EEG_pre/functions*      
+!Analysis/EEG_pre/EEG_pre_main.m              
+!Analysis/EEG_pre/read_me.txt   
+
 
 paradigm/PsychoPy_Code_audio_presentation/*.wav
 paradigm/PsychoPy_Code_audio_presentation/*/*.wav
@@ -43,9 +53,8 @@ Data/Raw_Data/TriggerFix.xlsx
 */*/*asv
 */*/*/*asv
 */*/*/*/*asv
-Analysis/EEG_pre/fixTriggersandSave.asv
-Analysis/EEG_pre/fixTriggersandSave.asv
-*.asv
+
+
 Analysis/Subject_info/Update_subjectinfo.asv
 Data/auditory_phonetic_linguistic_feauturs/Sound_SPEC/*/*.mat
 Data/auditory_phonetic_linguistic_feauturs/Sound_SPEC/*.mat
@@ -53,10 +62,8 @@ Data/auditory_phonetic_linguistic_feauturs/Montreal_forced_aligner/*mat
 
 
 
-
-Analysis/EEG_pre/settings/trigger_fix.m
-Analysis/EEG_pre/settings/trigger_fix.m
-Analysis/EEG_pre/settings/trigger_fix.m
-Analysis/EEG_pre/settings/EEG_filtering_settings.m
-Analysis/EEG_pre/settings/ICA_settings.m
-Analysis/EEG_pre/settings/segmenting.m
+Analysis/EEG_pre/settings/*
+!Analysis/EEG_pre/settings/trigger_fix_default.m
+!Analysis/EEG_pre/settings/EEG_filtering_settings_default.m
+!Analysis/EEG_pre/settings/ICA_settings_default.m
+!Analysis/EEG_pre/settings/segmenting_default.m

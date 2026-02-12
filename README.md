@@ -182,7 +182,7 @@ Analysis of new data
 
 &nbsp;				4.1.1 Open the MATLAB script  EEG\_pre\_main.m
 
- 				4.1.2 Create the "confing.m' file, see  "confing\_default.m' and adjust settings appropriately 
+ 				4.1.2 Create the "config.m' file, see  "confing\_default.m' and adjust settings appropriately
 
  				4.1.3 Execute ‘addPathDependencies.m’
 
@@ -192,21 +192,35 @@ Analysis of new data
 
  			4.2 fixing trigger 
 
-&nbsp;				4.2.1 Create the "confing.m' file, see  "confing\_default.m' and adjust settings appropriately
+&nbsp;				4.2.1 Create the "trigger\_fix\_config.m' file, see  "trigger\_fix\_default.m' and adjust 
 
- 				4.1.1 remove ironious trigger
+&nbsp;				      settings appropriately
 
- 				interpolate missing trigger
+ 				4.2.2 Remove additional triggers by specifying them in the "trigger\_fix\_config.m'
 
- 			4.3 fileting and downsampling
+ 				4.2.3 Interpolate missing trigger by specifying them in the "trigger\_fix\_config.m'
 
-&nbsp;				execute fileting
+ 			4.3 filtering and downsampling
 
- 			4.6 segmenting the data 
+&nbsp;				4.3.1 Create the "EEG\_filtering\_settings.m' file, see  "EEG\_filtering\_settings\_default.m' 
 
- 			4.7 running the ICAICA
+&nbsp;				      and adjust settings appropriately
 
+ 				4.3.2 Execute fileting
 
+&nbsp;				
+
+ 			4.6 Segmenting the data 
+
+ 				4.3.1 Create the "EEG\_filtering\_settings.m' file, see  "EEG\_filtering\_settings\_default.m'
+
+ 				      and adjust settings appropriately
+
+ 				4.3.2 execute fileting
+
+ 
+
+ 			4.7 Running the ICA
 
 5\. 	\*\*\*\* mTRF models \*\*\*
 
