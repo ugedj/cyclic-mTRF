@@ -12,7 +12,6 @@
 % performed by indexing them (E1, E2, ...).
 
 
-
 global Trig_fix Triger_fix_halt 
 
 Triger_fix_halt=true;   %If this flag is set, the script halts and waits 
