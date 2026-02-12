@@ -17,7 +17,6 @@ temp=temp(3:end);
 
 
 
-
 for story= {temp.name}
     phones.map=phone_map;
     phones.fs=  phones_c.fs;
@@ -68,7 +67,7 @@ end
 
 
 %% grouping the data 
-
+i=0;
 for  name=fiels
     i=i+1;
     data=load([path '\' name{1}]).res.phones;

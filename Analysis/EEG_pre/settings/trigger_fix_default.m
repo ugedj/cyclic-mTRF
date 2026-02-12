@@ -1,3 +1,9 @@
+%This script contains explicit instructions on what should be either 
+%removed from the data or interpolated. This is done because some 
+%recordings contain invalid triggers and some triggers might be missing.
+
+
+
 global Trig_fix
 
 %% manuallz adding missing trigger

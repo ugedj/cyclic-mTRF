@@ -130,13 +130,29 @@ Analysis of new data
 
 &nbsp;			      processing of the data
 
-&nbsp;			    	3.2.1.1	Go to the folder :
+&nbsp;			    	3.2.2.1	Go to the folder :
 
- 					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\auditory\_preprocessing”.
+ 					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\Montreal\_forced\_aligner”.
 
+ 				3.2.2.2 Create and adjust ‘setting\\config.m’. Look at ‘setting\\default.m’
 
+ 					for a detailed description of the required parameters.
+
+ 				3.2.2.3	Execute the script ‘phonetic\_feature\_vector.m’.
 
  		\*\*\*Notes on implementing your own representations of the stories\*\*\*
+
+&nbsp;			The cyclic mTRF framework currently supports two input formats: multichannel time traces 
+
+&nbsp;			and lists of discrete events. The current GitHub version only shows spectrograms and 
+
+&nbsp;			phonetic feature vectors as example as an example. To include your own representation of 
+
+&nbsp;			the stimulus in the analysis, you will need to format it according to the specifications outlined.
+
+&nbsp;			‘\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\read\_me.txt‘
+
+&nbsp;			
 
  
 

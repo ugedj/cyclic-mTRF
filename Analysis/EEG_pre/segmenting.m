@@ -7,7 +7,7 @@ clear variables
 close all
 Number=0;
 log={};
-global Sub conf_segmenting rawAudioPath ...
+global Sub conf_segmenting rawAudioPath EEG_target_event ...
     rawEEGPath_filterd EEGPath_dataCND segmenting_settings_config
 %% load settings
 
@@ -85,7 +85,7 @@ for iiSub = Sub                  % for each subject
     % order of trials and number accordingly
     trigsCode = [];
     for i = 1:length(EEG.event)
-        if strcmp(EEG.event(i).type, 'condition 32')
+        if strcmp(EEG.event(i).type, EEG_target_event)
             trigsCode = [trigsCode, i];
         end
     end
@@ -99,7 +99,7 @@ for iiSub = Sub                  % for each subject
     %finding the trigger candidates
 
     %
-    index=find(contains({EEG.urevent.type},'condition 32'));
+    index=find(contains({EEG.urevent.type},EEG_target_event));
     % removing trigger form before the first story
     index_c=find(contains({EEG.urevent.type},'256'));
     index=index(find(index>index_c(1)));

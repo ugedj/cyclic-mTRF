@@ -6,31 +6,16 @@ function EEG = Manuel_trigger_fix(EEG,Trig_fix,iiSub)
 if isfield(Trig_fix.rm,sprintf( 'S%03d', iiSub ))
     temp= Trig_fix.rm.(sprintf( 'S%03d', iiSub ));
     for E=fields(temp).'
-        index=[EEG.event.latency]>temp.(E{1}).latency;
-
-        i=find([EEG.event.latency]==temp.(E{1}).latency)-1;
-
-        EEG.urevent(i).type=temp.(E{1}).type;
-        EEG.event(i).type=temp.(E{1}).type;
-
-        EEG.urevent(i).edftype=temp.(E{1}).edftype;
-        EEG.event(i).edftype=temp.(E{1}).edftype;
-
-        EEG.urevent(i).latency=temp.(E{1}).latency;
-        EEG.event(i).latency=temp.(E{1}).latency;
-
-
-        EEG.urevent(index(2:end))=EEG.urevent(index);
-        EEG.event(index(2:end))=EEG.event(index);
-
-        EEG.urevent=EEG.urevent(1:(end-1));
-        EEG.event=EEG.event(1:(end-1));
-
-
-        for i=find(index(2:end))
-            EEG.event(i).urevent=EEG.event(i).urevent-1;
+        EE=temp.(E{1});
+        %%
+        Ei=([EEG.event.latency]==EE.latency);
+        Ei=Ei+strcmp({EEG.event.type},EE.type);
+        
+        EEG.event=EEG.event(Ei~=2);
+        EEG.urevent=EEG.urevent(Ei~=2);
+        for ii=1:size(EEG.event,2)
+        EEG.event(ii).urevent=ii;
         end
-
     end
 
 end

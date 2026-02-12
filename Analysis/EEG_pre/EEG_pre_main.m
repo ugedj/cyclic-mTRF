@@ -5,9 +5,9 @@ clc
 %% 
 run addPathDependencies.m
 %% step 2 
-%run fixTriggersandSave.m
+run fixTriggersandSave.m
 %% step 3 fileting and downsampling
-%run EEG_filtering.m
+run EEG_filtering.m
 %% step 4 segmenting  
 run segmenting.m
 %% step 5 appling ICA 

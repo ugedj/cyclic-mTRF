@@ -4,7 +4,7 @@
 % It imports raw BDF files, removes extraneous triggers, saves as an EEGLAB set
 
 global Trig_fix rawEEGPath Sub PI trigger_fix_config  EEG_ref EEG_refoptions ...
-rawEEGPath_sets EEG_target_event;
+rawEEGPath_sets EEG_target_event Trigger_per_strory;
 
 bdfFiles = dir(fullfile(rawEEGPath, '*.bdf'));
 
@@ -55,6 +55,22 @@ for iiSub = Sub                  % for each subject
             end
         end
     end
+
+    % check number of trigger
+    indexes_check =[indexes ,size(EEG.event,2)];
+    for jj=1:size(indexes_check,2)-1
+        temp={EEG.event.type};
+        
+        count=sum(strcmp(temp(indexes_check(jj):indexes_check(jj+1)-1),EEG_target_event));
+        if count~= Trigger_per_strory(jj)
+            disp(sprintf(['Warning: Subject S%03d in Story S%d expected ' ...
+                '%d triggers but instead found %d triggers.']...
+                , iiSub ,jj,Trigger_per_strory(jj) ,count))
+        end
+    
+    end
+
+
 
     % Filter the EEG.event structure to keep only the identified indexes
     EEG.event = EEG.event(indexes);
