@@ -1,5 +1,7 @@
 # cyclic-mTRF
 
+
+
 This document contains the analysis scripts used for the cyclic mTRF introduced in the publication.
 
 The code in here can be freely reused as long as it is for academic use, and the article is correctly
@@ -10,17 +12,15 @@ cited.
 
 In case of any question pleas do not hesitate to contact me via email
 
-
-
 kodap95@gmial.com
 
 
 
 ————————————————————————————————————————————————————————————————————————————————————————————————————
 
-
-
 Warnings:
+
+————————————————————————————————————————————————————————————————————————————————————————————————————
 
 
 
@@ -40,9 +40,9 @@ please contact me via email
 
 ————————————————————————————————————————————————————————————————————————————————————————————————————
 
+Overview of the toolbox
 
-
-Overview of the folder
+————————————————————————————————————————————————————————————————————————————————————————————————————
 
 
 
@@ -52,11 +52,25 @@ The repository is structured into 4 folders
 
 \* Analysis
 
+&nbsp;	This script includes all functions and scripts used to execute a cyclic mTRF analysis. 
+
+&nbsp;	Please refer to the step-by-step guide below to learn how to use it most effectively.
+
 \* Data
+
+&nbsp;	This folder contains an outline of the data structure used during the analysis. 
+
+&nbsp;	No actual recorded data is included in this toolbox for legal reasons   
 
 \* libs
 
+&nbsp;	This folder contains external libraries used by this toolbox.
+
 \* paradigm
+
+&nbsp;	This folder contains examples of data that can serve as a paradigm for collecting data 
+
+&nbsp;	for analysis with the toolbox.
 
 
 
@@ -64,17 +78,23 @@ The repository is structured into 4 folders
 
 Analysis of new data
 
+————————————————————————————————————————————————————————————————————————————————————————————————————
 
 
-1\. 	Copy the raw data into the folder ‘\\Data\\Raw\_Data\\Raw\_Unprocessed\_EEG.’ Currently, only
 
- 	BioSemi (.bdf) files are supported; however, since the preprocessing uses the 	EEGLAB
 
- 	toolbox, it is possible to amend this.
 
- 	The data is expected to be labeled 'SubX.bdf' with X corresponding to the number of the subject
+1\. 	\*\*\* Entering the EEG/MEG data\*\*\*
 
-2\.	\*\*\*Entering the subjects' metadata:
+&nbsp;		Copy the raw data into the folder ‘\\Data\\Raw\_Data\\Raw\_Unprocessed\_EEG.’ Currently, only
+
+ 		BioSemi (.bdf) files are supported; however, since the preprocessing uses the EEGLAB
+
+ 		toolbox, it is possible to amend this.
+
+ 		The data is expected to be labeled 'SubX.bdf' with X corresponding to the number of the subject
+
+2\.	\*\*\*Entering the subjects' metadata\*\*\*:
 
  		Metadata might be specific to your study. The provided code should only be considered an
 
@@ -108,29 +128,29 @@ Analysis of new data
 
  		\*\*\*Steps (pre-processes of audio stimuli):\*\*\*
 
-&nbsp;   			3.2.1 For the \*\*\*spectrograms\*\*\*:
+    			3.2.1 For the \*\*\*spectrograms\*\*\*:
 
-&nbsp;   				3.2.1.1	Go to the folder :
+    				3.2.1.1	Go to the folder :
 
-&nbsp;					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\auditory\_preprocessing”. 
+ 					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\auditory\_preprocessing”.
 
-&nbsp;				3.2.1.2 Create and adjust ‘setting\\config.m’. Look at ‘setting\\default.m’ 
+ 				3.2.1.2 Create and adjust ‘setting\\config.m’. Look at ‘setting\\default.m’
 
-&nbsp;					for a detailed description of the required parameters.
+ 					for a detailed description of the required parameters.
 
-&nbsp;				3.2.1.3	Execute the script ‘Spectrograms.m’. 
+ 				3.2.1.3	Execute the script ‘Spectrograms.m’. 
 
-&nbsp;			3.2.2 For the \*\*\*phonetic feature vectors\*\*\*:
+ 			3.2.2 For the \*\*\*phonetic feature vectors\*\*\*:
 
-&nbsp;			      This description explains only how to convert the Montreal Forced Aligner output 
+ 			      This description explains only how to convert the Montreal Forced Aligner output
 
-&nbsp;			      to the correct data structure required for cyclic mTRF. Pleas reffer  to 
+ 			      to the correct data structure required for cyclic mTRF. Pleas reffer  to
 
-&nbsp;			      “https://montreal-forced-aligner.readthedocs.io/en/latest/” for help with the actual 
+ 			      “https://montreal-forced-aligner.readthedocs.io/en/latest/” for help with the actual
 
-&nbsp;			      processing of the data
+ 			      processing of the data
 
-&nbsp;			    	3.2.2.1	Go to the folder :
+ 			    	3.2.2.1	Go to the folder :
 
  					“\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\Montreal\_forced\_aligner”.
 
@@ -142,19 +162,15 @@ Analysis of new data
 
  		\*\*\*Notes on implementing your own representations of the stories\*\*\*
 
-&nbsp;			The cyclic mTRF framework currently supports two input formats: multichannel time traces 
+ 			The cyclic mTRF framework currently supports two input formats: multichannel time traces
 
-&nbsp;			and lists of discrete events. The current GitHub version only shows spectrograms and 
+ 			and lists of discrete events. The current GitHub version only shows spectrograms and
 
-&nbsp;			phonetic feature vectors as example as an example. To include your own representation of 
+ 			phonetic feature vectors as example as an example. To include your own representation of
 
-&nbsp;			the stimulus in the analysis, you will need to format it according to the specifications outlined.
+ 			the stimulus in the analysis, you will need to format it according to the specifications outlined.
 
-&nbsp;			‘\\Analysis\\auditory\_phonetic\_linguistic\_feauturs\\read\_me.txt‘
-
-&nbsp;			
-
- 
+ 			‘\\Documents\\GitHub\\cyclic-mTRF\\Data\\auditory\_phonetic\_linguistic\_feauturs\\read\_me.txt‘
 
 4\.	\*\*\*\*EEG pre-processing\*\*\*
 
@@ -162,29 +178,41 @@ Analysis of new data
 
  		\*\*\*Steps:\*\*
 
- 			4.1 Open the MATLAB script  EEG\_pre\_main.m
+ 			4.1 Setup 
 
- 			4.2 Select which subjects to be preprocessed. Not all subjects must be preprocessed
+&nbsp;				4.1.1 Open the MATLAB script  EEG\_pre\_main.m
 
- 			    at the same time
+ 				4.1.2 Create the "confing.m' file see  "confing\_temp.m'
 
- 			4.3 Execute ‘addPathDependencies.m’
+ 				4.1.3 Execute ‘addPathDependencies.m’
 
- 			    Warning: The script from GitHub comes only with zip-compressed versions of the
+ 			    	      Warning: The script from GitHub comes only with zip-compressed versions of the
 
- 			    libraries. Please expand them in the library folder before running.
+ 			    	      libraries. Please expand them in the library folder before running.
 
- 			4.4 Adjust the settings files
+ 			4.2 fixing trigger 
+
+&nbsp;				Adjust the config files
+
+ 				remove ironious trigger
+
+ 				interpolate missing trigger
+
+ 			4.3 fileting and downsampling
+
+&nbsp;				execute fileting
+
+ 			4.6 segmenting
+
+ 			4.7 ICA
 
 
 
+5\. 	\*\*\*\* mTRF models \*\*\*
 
-
-5\. 	Configuring the models
+&nbsp;		Configuring the models
 
  
-
-
 
 6\.	Compare models
 
