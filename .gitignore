@@ -51,3 +51,4 @@ Data/auditory_phonetic_linguistic_feauturs/Montreal_forced_aligner/*mat
 
 Analysis/EEG_pre/config.m
 Analysis/EEG_pre/settings/trigger_fix.m
+Analysis/EEG_pre/settings/trigger_fix.m
