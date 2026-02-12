@@ -1,3 +1,6 @@
+Analysis/EEG_pre/config.m
+Analysis/EEG_pre/settings/trigger_fix.m
+
 paradigm/PsychoPy_Code_audio_presentation/*.wav
 paradigm/PsychoPy_Code_audio_presentation/*/*.wav
 paradigm/PsychoPy_Code_audio_presentation/*/*/*.wav
@@ -49,6 +52,5 @@ Data/auditory_phonetic_linguistic_feauturs/Sound_SPEC/*.mat
 Data/auditory_phonetic_linguistic_feauturs/Montreal_forced_aligner/*mat
 
 
-Analysis/EEG_pre/config.m
-Analysis/EEG_pre/settings/trigger_fix.m
-Analysis/EEG_pre/settings/trigger_fix.m
+
+
