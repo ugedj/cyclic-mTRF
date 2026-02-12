@@ -1,6 +1,7 @@
 
-global Trig_fix
+global Trig_fix Triger_fix_halt 
 
+Triger_fix_halt=true;
 
 
 %% Sub29
