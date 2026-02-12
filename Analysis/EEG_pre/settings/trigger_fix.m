@@ -3,7 +3,6 @@ global Trig_fix Triger_fix_halt
 
 Triger_fix_halt=true;
 
-
 %% Sub29
 
 Trig_fix.add.S028.E1.type='256';
