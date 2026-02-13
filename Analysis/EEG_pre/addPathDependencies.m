@@ -1,9 +1,17 @@
-%% step 1  (addPathDependencies.m)
-%This script sets up the necessary libraries and defines the path to the
-% data and also lods the participant information.
-% KD 07.07.2025
-restoredefaultpath()
+%% Step 1  (addPathDependencies.m)
+%This script initializes all required libraries, sets up the working 
+% environment, and defines the path to the data directory.
+
+%***Warning***  There are local overwrite options for the output file in 
+% the configs, intended for rapid iteration. If Toolbox does not respond 
+% to changes here, check that these options are deactivated.
+
+
+restoredefaultpath()    % Remove all other libraries from the path to
+                        % prevent conflicts during execution.
+
 %% loading configs
+global lib_path  PI
 try
     run config.m
 catch
@@ -15,11 +23,8 @@ catch
 end
 
 %% loading subject info
-global PI
 load('../../Data/PI.mat')
-
 %% loading libaries
-global lib_path
 addpath (strcat(lib_path, '/cnsp_utils'))
 addpath (strcat(lib_path, '/cnsp_utils/cnd'))
 addpath (strcat(lib_path, '/mTRF-Toolbox/mtrf'))
@@ -39,6 +44,8 @@ addpath (strcat(lib_path, '/eeglab/functions/guifunc'))
 addpath (strcat(lib_path, '/eeglab/functions/sigprocfunc'))
 addpath (strcat(lib_path, '/eeglab/functions'))
 addpath (strcat(lib_path, '/eeglab/functions/adminfunc'))
+%% adding the function of this tool box 
 addpath functions\
-
+addpath ..\MTRF_model\functions
+%% starting eeglab 
 eeglab nogui;

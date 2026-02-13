@@ -176,6 +176,18 @@ Analysis of new data
 
  		The EEG data processing is coordinated by the '\\Analysis\\EEG\_pre\\EEG\_pre\_main.m'  and various setting files
 
+&nbsp;		\*\*\* Warning\*\*\* 
+
+&nbsp;			1. All default configuration files serve as templates and are regularly overwritten by updates from 
+
+&nbsp;			   GitHub. To maintain consistency and prevent the loss of custom settings, never make local 
+
+&nbsp;			   modifications to these files. Instead, create separate, user-specific configuration files for 
+
+&nbsp;			   any custom parameters.
+
+
+
  		\*\*\*Steps:\*\*
 
  			4.1 Setup 
@@ -184,7 +196,7 @@ Analysis of new data
 
  				4.1.2 Create the "config.m' file, see  "confing\_default.m' and adjust settings appropriately
 
- 				4.1.3 Execute ‘addPathDependencies.m’
+ 				4.1.3 Execute step 1 (‘addPathDependencies.m’)
 
  			    	      Warning: The script from GitHub comes only with zip-compressed versions of the
 
@@ -198,7 +210,15 @@ Analysis of new data
 
  				4.2.2 Remove additional triggers by specifying them in the "trigger\_fix\_config.m'
 
- 				4.2.3 Interpolate missing trigger by specifying them in the "trigger\_fix\_config.m'
+ 				4.2.3 Interpolate missing triggers by specifying them in the "trigger\_fix\_config.m'
+
+&nbsp;				4.2.4 Execute step 2 (‘fixTriggersandSave.m’)
+
+&nbsp;				      Warning: The script only checks whether the correct number of triggers was found in each story. 
+
+&nbsp;				      However, it does not include any additional sanity checks (e.g., trigger timings). 
+
+&nbsp;				      It is thus highly recommended to manually inspect the trigger files first    
 
  			4.3 filtering and downsampling
 
@@ -206,25 +226,57 @@ Analysis of new data
 
 &nbsp;				      and adjust settings appropriately
 
- 				4.3.2 Execute fileting
+ 				4.3.2 Execute step 3 (‘EEG\_filtering.m’) 
 
-&nbsp;				
+ 			4.4 Segmenting the data 
 
- 			4.6 Segmenting the data 
-
- 				4.3.1 Create the "EEG\_filtering\_settings.m' file, see  "EEG\_filtering\_settings\_default.m'
+ 				4.4.1 Create the "segmenting\_config.m' file, see  "segmenting\_defaultt.m'
 
  				      and adjust settings appropriately
 
- 				4.3.2 execute fileting
+&nbsp;				4.4.2 Check if the correct recording and down-sampling frequencies have been selected 
 
- 
+&nbsp;				4.4.3 Ensure that the correct stimulus files in the correct order have been specified 
 
- 			4.7 Running the ICA
+ 				4.4.3 Execute step 4 (‘segmenting.m’)
+
+ 			4.5 Running the ICA
+
+ 				4.5.1 Create the "ICA\_settings.m' file, see  "ICA\_settings\_default.m'
+
+ 				      and adjust settings appropriately
+
+ 				4.5.2Execute step 5 (‘applyica.m’)  
+
+&nbsp;				     Warning: This ICA analysis uses the same data partitioning as the mTRF modeling in 
+
+&nbsp;				     In order to determine artifact contaminated epoch, however, 
+
+&nbsp;				     IT does not cross-reference settings, thus this should be checked manually 
+
+&nbsp;		\*\*\* hint(s) \*\*\* 
+
+&nbsp;			1. Depending on your PC hardware, both the ICA and filtering steps can take quite a while. It may be 
+
+&nbsp;			  best to first check the trigger configuration by only executing Steps 1 and 2 of 'EEG\_pre.m'. 
+
+&nbsp;			  Before executing the other preprocessing steps 
+
+&nbsp;			2. Ensure that the stimulus .wav files are located in the 'paradigm' folder, and that the second audio 
+
+&nbsp;			  channel is configured as a trigger signal. Refer to the provided example for details on how a 
+
+&nbsp;		          trigger should appear. Without valid audio files, the preprocessing will fail.
+
+&nbsp;			3.
+
+
 
 5\. 	\*\*\*\* mTRF models \*\*\*
 
 &nbsp;		Configuring the models
+
+&nbsp;		
 
  
 

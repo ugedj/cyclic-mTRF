@@ -3,6 +3,8 @@
 %separates the different stories and formates the neural data to be
 %compatible with the m-TRF library
 % KD 14.07.2025
+
+%% load settings
 clear variables
 close all
 Number=0;
@@ -10,7 +12,7 @@ log={};
 global Sub conf_segmenting rawAudioPath EEG_target_event ...
     rawEEGPath_filterd EEGPath_dataCND segmenting_settings_config...
     Trigger_per_strory 
-%% load settings
+
 try
 
     run(['settings\' segmenting_settings_config '.m'])
@@ -37,7 +39,6 @@ end
 
 audioFiles = conf_segmenting.audiofiles;
 nAudioFiles = length(audioFiles);           % number of audio files
-
 
 % Get audio length and number
 audioLengths = zeros(nAudioFiles,1);
@@ -100,16 +101,16 @@ for iiSub = Sub                  % for each subject
     index_c=find(contains({EEG.urevent.type},'256'));
     index=index(find(index>index_c(1)));
     % Identifying the beginning and end of the story
-    index_start=index([0,find(index(2:end)-index(1:end-1)>2)]+1)
-    index_end=index([find(index(2:end)-index(1:end-1)>2),size(index,2)])
+    index_start=index([0,find(index(2:end)-index(1:end-1)>2)]+1);
+    index_end=index([find(index(2:end)-index(1:end-1)>2),size(index,2)]);
 
-    temp=zeros(1,nAudioFiles)
+    temp=zeros(1,nAudioFiles);
     for ii_story=1:nAudioFiles
         temp(ii_story)=...
         sum((index>=index_start(ii_story)).*(index<=index_end(ii_story)))...
             -size(Trigger_times.(['S' num2str(nAudioFiles)]),2);
     end
-    stories=find(temp==0)
+    stories=find(temp==0);
     
     trigsCode=[];
     for ii_story=1:nAudioFiles
@@ -139,8 +140,9 @@ for iiSub = Sub                  % for each subject
     neural.conf_segmenting=conf_segmenting;
     neural.Trigger_times=Trigger_times;
     % Info for eeg structure
-    neural.dataType = 'EEG';
-    neural.deviceName = 'BioSemi ActiveTwo';
+    neural.dataType =  conf_segmenting.dataType;
+    neural.deviceName = conf_segmenting.deviceName ;
+  
     neural.fs = EEG.srate;
     neural.chanlocs = EEG.chanlocs;
 
@@ -165,7 +167,7 @@ for iiSub = Sub                  % for each subject
         neural.data{iiSegment} = EEG.data(conf_segmenting.eegChannelsIdxs,stimStart:stimEnd)';
         neural.extChan{2}.data{iiSegment} = EEG.data(conf_segmenting.eegOtherExt,stimStart:stimEnd)';   % other external channels
     end
-    fprintf('Done subject #%d\n',iiSub);
+    fprintf('Done subject Sub%d\n',iiSub);
     %Save eeg
     if ~isfield(conf_segmenting, 'EEGPath_dataCND')
 

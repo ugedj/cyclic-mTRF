@@ -37,7 +37,7 @@ end
 for iiSub = Sub                  % for each subject
     clear eeg
     % load raw data ()  
-        rawFileName = char(strcat(PI.(sprintf( 'S%03d', iiSub )).ParticipantID ,'.bdf'));
+        rawFileName = char(strcat(PI.(sprintf( 'Sub%d', iiSub )).ParticipantID ,'.bdf'));
         EEG = pop_biosig(fullfile(rawEEGPath, rawFileName), 'ref', EEG_ref ,'refoptions',EEG_refoptions);
     % manuelly fixing trigger
         EEG = Manuel_trigger_fix(EEG,Trig_fix,iiSub);
@@ -63,7 +63,7 @@ for iiSub = Sub                  % for each subject
         
         count=sum(strcmp(temp(indexes_check(jj):indexes_check(jj+1)-1),EEG_target_event));
         if count~= Trigger_per_strory(jj)
-            disp(sprintf(['Warning: Subject S%03d in Story S%d expected ' ...
+            disp(sprintf(['Warning: Subject Sub%d in Story S%d expected ' ...
                 '%d triggers but instead found %d triggers.']...
                 , iiSub ,jj,Trigger_per_strory(jj) ,count))
             if Triger_fix_halt

@@ -10,7 +10,7 @@ catch
     run settings\default.m
 end
 
-for i=1:size(files,1)
+for i=1:size(files,2)
     [X,fs]=audioread([path files{i}]);
 
     raw_sound=gammaFiltBank(X(:,1));
@@ -36,11 +36,11 @@ for i=1:size(files,1)
     SPEC.(['S' num2str(i)])= spec_T(1:10:end,:);
     
    
-    XX=corr(spec_T)
-    XX=XX.^2
+    XX=corr(spec_T);
+    XX=XX.^2;
 
-    temp=round(gammaFiltBank.getCenterFrequencies/1000,2)
-    txt=num2str(temp.')
+    temp=round(gammaFiltBank.getCenterFrequencies/1000,2);
+    txt=num2str(temp.');
 
     [beta,Sigma,E,CovB,logL] = mvregress(spec_T(1:50:end,1:15),spec_T(1:50:end,16:19));
     SPEC.(['R_2_of_HF_componetns_S' num2str(i)])=1-mean(E.^2)./var(spec_T(1:50:end,16:19));

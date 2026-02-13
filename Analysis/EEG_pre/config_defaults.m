@@ -27,9 +27,9 @@ Trigger_per_strory=[6,6,6,6,6,6];
 global segmenting_settings_config EEG_filtering_settings_config ...
     ICA_settings_config trigger_fix_config
 
-    segmenting_settings_config='segmenting_default';
-    EEG_filtering_settings_config='EEG_filtering_settings_default';
-    ICA_settings_config='ICA_settings_default';
+    segmenting_settings_config='segmenting_config';
+    EEG_filtering_settings_config='EEG_filtering_settings';
+    ICA_settings_config='ICA_settings';
     trigger_fix_config='trigger_fix';
 
 %% library_path(default Paths)

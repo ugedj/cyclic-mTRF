@@ -5,8 +5,7 @@
 % Input:  is an Excel sheet (\Data\Raw_Data\Questionnaire Responses.xls)
 % Output: PI.mat
 
-% Author: Konrad Dapper (KD)
-% Last update: 5 July 2025
+
 
 clear all
 clc
@@ -37,7 +36,7 @@ for j= 1:size(SheetsM,2)
         if ~ismissing(QuestionnaireResponses(i,1).ParticipantID)
             Sub=QuestionnaireResponses(i,1).ParticipantID{1};
             Sub=str2num(Sub(4:end));
-            ID=sprintf( 'S%03d', Sub );
+            ID=sprintf( 'Sub%d', Sub );
             PI.(ID)=struct();
             PI.(ID).ParticipantID=QuestionnaireResponses(i,1).ParticipantID;
             for var=opts.VariableNames
@@ -89,7 +88,7 @@ for j= 1:size(Sheets,2)
         if ~ismissing(QuestionnaireResponses(i,1).Participant)
             Sub=QuestionnaireResponses(i,1).Participant{1};
             Sub=str2num(Sub(4:end));
-            ID=sprintf( 'S%03d', Sub );
+            ID=sprintf( 'Sub%d', Sub );
             if strcmp(QuestionnaireResponses(i,1).Participant,PI.(ID).ParticipantID)
                 PI.(ID).(Sheets_name{j})=struct();
                 for var=opts.VariableNames

@@ -2,7 +2,11 @@
 %removed from the data or interpolated. This is done because some 
 %recordings contain invalid triggers and some triggers might be missing.
 
-
+%***Warning****:This script configures the preprocessing should only be 
+%considered an outline.
+%------------------------------------------------------------------------
+%% Please do NOT alter any field in this document directly, 
+%------------------------------------------------------------------------
 
 %"Trig_fix" is a struct with two fields listing all triggers that should 
 % be added ('add') or removed ('rm') from the data. Within each of these 

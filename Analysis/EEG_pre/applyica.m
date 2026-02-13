@@ -3,8 +3,6 @@
 
 
 %% load settings
-
-
 global ICA_settings_config
 try
 
@@ -28,35 +26,28 @@ end
 
 
 
+%% selectring SUbjects to evaluate 
 
-
-
-%% opening parpol
-global parpoolsize
-try
-    pool=parpool("Processes",parpoolsize);
-catch
-    delete(gcp('nocreate'));
-    pool=parpool("Processes",parpoolsize);
-end
-
-
-
-files=dir(conf_model.path_in_CND)
-files=files(contains({files.name},'.mat'))
+files=dir(conf_model.path_in_CND);
+files=files(contains({files.name},'.mat'));
 % limiteting to selected Subejcts 
+index=[];
+global Sub
+for S = Sub
+    temp=sprintf( 'Sub%d.mat', S);
+    index=cat(2,index,find(contains({files.name}, temp)));
 
+end
+files=files(index);
 
-
-
+%% runing ICA
 
 for f = files.'
-    load([path_in '\' f.name] )
+    load([conf_model.path_in_CND '\' f.name] )
     neural_temp=struct();
     for i =1:size(neural.data,2)
-        try
+        try 
 
-            
             %neural_temp(i).data = [];
             neural_temp(i).weights=[];
             neural_temp(i).sphere=[];
@@ -70,17 +61,18 @@ for f = files.'
             x=1
         end
     end
-%parfor
     for i =1:size(neural.data,2)
    
         
         try
+            % The analysis ignores stories without valid EEG data.
             neuralt=struct();
             neuraltt=struct();
             neuraltt.data{:,i}=neural.data{:,i}- movmean(neural.data{:,i},5*neural.fs);
 
      
-            [~,sobs,temp,a,~]=kdpartition2([],neuraltt,1,1,{['S' num2str(i)]},conf_model);
+            [~,sobs,temp,a,~]=kdpartition2([],neuraltt,1,i,{['S' num2str(i)]},conf_model);
+            % rejecting artefacts
             temp=temp(sobs~=0,:);
 
             %temp=temp(:,1:32);
@@ -97,7 +89,7 @@ for f = files.'
             neuralt.sobs=sobs;
             neural_temp(i)=neuralt;
         catch
-            x=1
+           % falls throught
         end
     end
 
@@ -116,6 +108,5 @@ for f = files.'
         end
     end
     clear neural_temp
-
-    save([path_out '\' f.name],"neural")
+    save([conf_model.path_out_ICA '\' f.name],"neural")
 end

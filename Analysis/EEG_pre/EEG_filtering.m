@@ -81,7 +81,7 @@ parfor iiSubt = 1:size(Sub,2)
         EEG.data = filtfilthd(hd,EEG.data,conf_filtt.method); 
     end
     % Downsampling EEG and external channels
-
+    
       EEG.data = downsample(EEG.data.',EEG.srate/conf_filtt.downFs).';
       EEG.srate=EEG.filter_conf.downFs; 
       EEG.times=1000/EEG.filter_conf.downFs*([1:size(EEG.times,2)]-1);
