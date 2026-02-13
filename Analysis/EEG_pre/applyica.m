@@ -1,21 +1,54 @@
 
 
-clear all
-run('settings\ICA_settings_V1.m')
-path_in='..\..\Data\EEG\CND';
-path_out='..\..\Data\EEG\CND_ICA_CN_32_new';
 
-%path_out='..\..\Data\EEG\CND_ICA'%_CN_32';
 
+%% load settings
+
+
+global ICA_settings_config
 try
-    pool=parpool("Processes",6)   % suffer stories
+
+    run(['settings\' ICA_settings_config '.m'])
+    if strcmp (ICA_settings_config ,'segmenting_default')
+        disp(sprintf(['[' 8 'Warning]' 8 ': No custom trigger fixing specified. Proceeding with:' ...
+            ' <strong>"[' 8 'trigger_fix_default.m]' 8 ...
+            '"</strong>. Please create it if\n necessary. Analysis will'...
+            ' proceed with the default settings,\n  which might not'...
+            ' be appropriate for your data sets.']));
+
+    end
 catch
-    delete(gcp('nocreate'))
-    pool=parpool("Processes",6)
+    disp(sprintf(['[' 8 'Warning]' 8 ': Could not locate <strong>"[' 8 ...
+        ICA_settings_config '.m]' 8 ...
+        '"</strong>. Please create it if\n necessary. Analysis will'...
+        ' proceed with the default settings,\n  which might not'...
+        ' be appropriate for your data sets.']));
+        run('settings\ICA_settings_default.m');
 end
 
-files=dir(path_in)
+
+
+
+
+
+%% opening parpol
+global parpoolsize
+try
+    pool=parpool("Processes",parpoolsize);
+catch
+    delete(gcp('nocreate'));
+    pool=parpool("Processes",parpoolsize);
+end
+
+
+
+files=dir(conf_model.path_in_CND)
 files=files(contains({files.name},'.mat'))
+% limiteting to selected Subejcts 
+
+
+
+
 
 for f = files.'
     load([path_in '\' f.name] )
@@ -37,8 +70,8 @@ for f = files.'
             x=1
         end
     end
-
-    parfor i =1:size(neural.data,2)
+%parfor
+    for i =1:size(neural.data,2)
    
         
         try
@@ -50,7 +83,7 @@ for f = files.'
             [~,sobs,temp,a,~]=kdpartition2([],neuraltt,1,1,{['S' num2str(i)]},conf_model);
             temp=temp(sobs~=0,:);
 
-            temp=temp(:,1:32);
+            %temp=temp(:,1:32);
             
             [weights,sphere,meanvar,bias,signs,lrates,data,y] = runica(double(temp.'),'bias','off');
            % neuralt.data = data.';

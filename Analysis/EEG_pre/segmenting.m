@@ -8,10 +8,9 @@ close all
 Number=0;
 log={};
 global Sub conf_segmenting rawAudioPath EEG_target_event ...
-    rawEEGPath_filterd EEGPath_dataCND segmenting_settings_config
+    rawEEGPath_filterd EEGPath_dataCND segmenting_settings_config...
+    Trigger_per_strory 
 %% load settings
-
-
 try
 
     run(['settings\' segmenting_settings_config '.m'])
@@ -34,7 +33,7 @@ end
 
 
 
-
+%% loading timing of trigger
 
 audioFiles = conf_segmenting.audiofiles;
 nAudioFiles = length(audioFiles);           % number of audio files
@@ -54,14 +53,24 @@ for iiAudio = 1:nAudioFiles
 
     index=(index(index_b));
     Trigger_times.(['S' num2str(iiAudio)])= (index(1:end)-index(1))/fsAudio;
-
+    %Cross-referencing the configuration file.
+   if Trigger_per_strory(iiAudio)~= size(index_b,2)
+          disp(sprintf(['Warning: Subject S%03d in Story S%d expected ' ...
+                '%d triggers but instead found %d triggers.']...
+                , iiSub ...
+                ,iiAudio ...
+                ,Trigger_per_strory(iiAudio) ...
+                ,size(index_b,2)))
+                disp('Press any key to continue...');
+                pause;
+         
+   end
 end
 
 trigCode_audioStart =  1:nAudioFiles;
 
 
-%%%%%%%%%%%%%%
-% Chunk and save EEG data
+  %% segment the data an convert to the CND 'neural' format
 for iiSub = Sub                  % for each subject
     clear EEG
     % load set file for this subject
@@ -79,26 +88,13 @@ for iiSub = Sub                  % for each subject
     end
 
 
-    %% segment the data an convert to the CND 'neural' format
-    % Get latency of trial starts
-    % since we are ignoring USB triggers we are just going to assume fixed
-    % order of trials and number accordingly
-    trigsCode = [];
-    for i = 1:length(EEG.event)
-        if strcmp(EEG.event(i).type, EEG_target_event)
-            trigsCode = [trigsCode, i];
-        end
-    end
+  
 
 
-    trigsSample = cell2mat({EEG.event(2:nAudioFiles +1).latency})';
 
     %% checking trigger
 
-
     %finding the trigger candidates
-
-    %
     index=find(contains({EEG.urevent.type},EEG_target_event));
     % removing trigger form before the first story
     index_c=find(contains({EEG.urevent.type},'256'));
@@ -106,20 +102,16 @@ for iiSub = Sub                  % for each subject
     % Identifying the beginning and end of the story
     index_start=index([0,find(index(2:end)-index(1:end-1)>2)]+1)
     index_end=index([find(index(2:end)-index(1:end-1)>2),size(index,2)])
-    %counting trigger
 
-
-    %     if sum(abs(index_start-[EEG.event(2:nAudioFiles +1).urevent]))==0
-    %         disp("Trigger checkted");
-    %         stories=[1:6]
-    %else
     temp=zeros(1,nAudioFiles)
     for ii_story=1:nAudioFiles
-        temp(ii_story)=sum((index>=index_start(ii_story)).*(index<=index_end(ii_story)))...
+        temp(ii_story)=...
+        sum((index>=index_start(ii_story)).*(index<=index_end(ii_story)))...
             -size(Trigger_times.(['S' num2str(nAudioFiles)]),2);
     end
     stories=find(temp==0)
-    trigsCode=[]
+    
+    trigsCode=[];
     for ii_story=1:nAudioFiles
         if temp(ii_story)==0
             trigsCode = [trigsCode,find([EEG.event.urevent]==index_start(ii_story))];
@@ -129,12 +121,7 @@ for iiSub = Sub                  % for each subject
         end
     end
     neural.stories=stories;
-    % end
-    %     if length(trigsCode) ~= nAudioFiles
-    %         disp("Error: number of triggers does not equal the number of audio files!");
-    %         return;
-    %     end
-    % index offset
+
 
     for ii_story=stories
         shift=EEG.urevent(index_start(ii_story)).latency-EEG.event(trigsCode(ii_story)).latency-1;
@@ -162,6 +149,9 @@ for iiSub = Sub                  % for each subject
     neural.extChan{1}.data = cell(1,length(trigCode_audioStart));
     neural.extChan{1}.description = 'Other external channels'; % you can change this so that it fits your experiment
 
+
+        % time of the evnet 
+    trigsSample = cell2mat({EEG.event(2:nAudioFiles +1).latency})';
     for iiSegment = stories
         % Calculating which audio file and condition were used in this segment
         % this is superfluous because each story is only heard once but
@@ -185,6 +175,7 @@ for iiSub = Sub                  % for each subject
     end
 
 end
+clear variables
 
 
 
