@@ -67,3 +67,5 @@ Analysis/EEG_pre/settings/*
 !Analysis/EEG_pre/settings/EEG_filtering_settings_default.m
 !Analysis/EEG_pre/settings/ICA_settings_default.m
 !Analysis/EEG_pre/settings/segmenting_default.m
+Analysis/MTRF_model/settings/*
+!Analysis/MTRF_model/settings/Example.m
