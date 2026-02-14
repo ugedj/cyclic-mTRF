@@ -115,6 +115,9 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
                 tf=round(([temp.latency]/stim{i}.fs)*neural.fs)+11;
                 ti=round(m.feval([temp.latency]/stim{i}.fs)*neural.fs)+11;
                 x=reshape([temp(:).vector],cn,size(temp,2));
+                if isfield(conf,'stimband')
+                    x=x(conf.stimband{i},:);
+                end
 
                 stim_data_fist(:,tf)=x;
                 stim_data_inter(:,ti)=x;

@@ -268,7 +268,7 @@ Analysis of new data
 
 &nbsp;		          trigger should appear. Without valid audio files, the preprocessing will fail.
 
-&nbsp;			3.
+&nbsp;	
 
 
 
@@ -276,9 +276,45 @@ Analysis of new data
 
 &nbsp;		Configuring the models
 
-&nbsp;		
+&nbsp;		\*\*\* Warnings \*\*\*
 
- 
+&nbsp;			1 The cyclic m-TRF model supports parallel analysis of multiple participants, significantly 
 
-6\.	Compare models
+&nbsp;			  accelerating the overall processing time. However, the computational demands on your system 
+
+&nbsp;			  will depend on the mTRF sampling rate, the dimensionality of the input space, and the length 
+
+&nbsp;			  of each story segment. Carefully select the number of parallel workers and aim to keep memory 
+
+&nbsp;			  utilization below 75% to minimize the risk of memory overflow and prevent toolbox crashes.			
+
+&nbsp;			2 The mTRF model supports parameter grid searches, which can result in a large number of models 
+
+&nbsp;			  being generated. Exercise caution when configuring your search parameters, as this may 
+
+&nbsp;			  significantly increase computational demands. For further details, refer to the comments 
+
+&nbsp;			  in the header of the setup function('kdsetup\_model.m').		
+
+&nbsp;		\*\*\* Steps    \*\*\* 
+
+&nbsp;			5.1 Setup local Environment 
+
+&nbsp;			   5.1.1 Create the "config.m' file, see  "config\_defaults.m' and adjust settings appropriately
+
+&nbsp;			5.2 Configuring the model by adjusting the setting file.
+
+&nbsp;			5.3 run the model
+
+&nbsp;		\*\*\* hints   \*\*\* 
+
+&nbsp;			1) The Example model config contains detail description of the options Pleas read it carfully  
+
+&nbsp;			
+
+&nbsp;			
+
+6\.	\*\*\* Compare models and plotting \*\*\* 
+
+&nbsp;	
 

@@ -2,9 +2,31 @@ function conf= kdsetup_model(Model_name)
 % If there are multiple options for parameters given in the settings file, 
 % this script creates one model per choice by multiplying out all options.
 
-% Warning: The number of models might grow exponentially, which can slow down performance.
+% If multiple parameter options are specified in the settings file, 
+% this script automatically generates one model for every possible 
+% combination by multiplying all parameter options. This enables a 
+% comprehensive grid search across different configurations.
 
-% 12.11.2025
+%Warning: The number of models increases exponentially with each 
+% additional parameter, which may significantly slow down performance and 
+% require substantial computational resources.
+
+%%Currently, parameter search is supported in the following dimensions:
+%-the number of folds ('kf');
+%-List of stories to merge ('merge_stories_list', 'Sm');
+%-Subset of EEG channels to use ('chansToRun', 'N_CH');
+%-Channel to fix during permutation ('perm_fixed_channel', 'fixed_chan');
+%-Whether the analysis is performed in ICA space ('ICA');
+%-Which input representations are used ('stimtype', 'stimtype');
+
+%%Warining I never checked all combination of these iterations actually 
+% works, so I recommend checking the output of the function if you used 
+% it or using multipel differnt setting fiels  
+
+
+%If your project requires grid search in any additional dimension, please 
+% consider extending this function or contact me via email. 
+% I am happy to help you find a suitable solution.
 try
     temp=['settings\' Model_name(1:9) '\' Model_name '.m'];
     run(temp );
@@ -36,11 +58,9 @@ conf=interate_out(conf,'ICA_space','ICA');
 
 conf=interate_out(conf,'corr_correction','corr_correction');
 
-conf=interate_out(conf,'suffel_stories','shuffel');
 
 conf=interate_out(conf,'stimtype','stimtype');
 
-% iertae other variabels
 
 N_m=size(conf,2);
 for i= 1:N_m
@@ -48,8 +68,6 @@ for i= 1:N_m
         conf(i).suffel_stories=conf(i).suffel_stories{1};
     end
 end
-
-
 
 %% geting labels
 for i= 1:N_m

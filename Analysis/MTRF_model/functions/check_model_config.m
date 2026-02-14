@@ -13,7 +13,7 @@ if ~isfield(conf_model,'detrend_type')
 end
 % shuffeling
 if ~isfield(conf_model,'suffel_stories')
-    conf_model.suffel_stories= flase;
+    conf_model.suffel_stories= false;
 end
 if ~isfield(conf_model,'z_lim')
     conf_model.z_lim=5;

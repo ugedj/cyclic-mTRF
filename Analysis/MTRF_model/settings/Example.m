@@ -13,54 +13,116 @@
 %alongside a brief description for each. For further questions, please 
 % contact the corresponding author.
 
-%12.11.2025 KD
 
-
+%--------------------------------------------------------------------------
 %%***Warning****:This script should only be considered an outline.
+%--------------------------------------------------------------------------
 
 %% ------------------------------------------------------------------------
 % defining the cohort 
 % -------------------------------------------------------------------------    
-    conf_model.Sub=[1];  
-    % Number of subjects in the cohort
-    conf_model.numSubjects = length(conf_model.Sub);  
-%% ------------------------------------------------------------------------
-% defining the EEG
-%--------------------------------------------------------------------------
-    % Which subset of electrodes to use
-        conf_model.chansToRun = 1:64;%{1:64,1:32}
-        conf_model.Input_data = '..\..\Data\EEG\CND\';
-        conf_model.fs=64;
-    % Detrending the data.
-        % option:
-        % "movmean" (meoping mean)
-        % ""nan"    (no detrending)
-        conf_model.detrend_type='movmean';
-        % detrednig of the EEG  data
+    % List containing the number of subjects all in the cohort that should 
+    % be inclued in the cohort.Do not include the 'Sub' prefix, as the 
+    % number of subjects is determined automatically. While subject numbers 
+    % do not need to be sequential, they must be listed in strictly 
+    % ascending order to ensure accurate processing and data integrity.
+    
+    conf_model.Sub=[28,29,30];    
+    % the field below is automatically determined do not change
+    conf_model.numSubjects = length(conf_model.Sub); 
 
-        conf_model.detrend_window_size=320 ;% 5*fs
-        % windwo size of deterandin(only used in case move mean)
+%% ------------------------------------------------------------------------
+% defining the neuraldata input to the mode (EEG/MEG)
+%--------------------------------------------------------------------------
+    %Specifies the sampling rate of the EEG data used for mTRF modeling. 
+    % Warning: This rate must match the sampling rate used during EEG 
+    % preprocessing, as there is no automated consistency check 
+    % implemented. Discrepancies may result in errors or invalid model 
+    % results.
+    conf_model.fs=64;    
+
+    % Which subset of channels to use
+        conf_model.chansToRun = 1:64;%{1:64,1:32}
+     % Where to find the neural data
+        conf_model.Input_data = '..\..\Data\EEG\CND\';
+ 
+
     % configuring ICA space  
-        conf_model.ICA_space=true;
+        conf_model.ICA_space=true;  % ture -> analysis in ICA space
+                                    % false -> analysis in sensor space
+    % Where to find the ICA data 
         conf_model.path_ICA='..\..\Data\EEG\CND_ICA\';
+    % Detrending the data.
+        conf_model.detrend_type='movmean';      % detrend_type (option):
+                                                % "movmean" (moeving mean)
+                                                % "nan"    (no detrending)
+
+        conf_model.detrend_window_size=320 ;    % size a detrending window
+                                                % eg. 5*fs+320
+                                                % (only used in case move mean)
 %% ------------------------------------------------------------------------
 % defining the stimulus
 %--------------------------------------------------------------------------
-        conf_model.detrend_type_stim='nan';
-        % detrednig of the stim  data
+%This section specifies the different speech representations used as input 
+% features for the mTRF model (e.g., spectrogram, phonetic features).   
+% The stimpath field contains the path to the files separated by a ';' 
+% eg.{'path1/file.mat';'path2/file2.mat'}..
+        conf_model.stimpath= {.....
+            ['..\..\Data\auditory_phonetic_linguistic_feauturs\' ...
+                'Sound_SPEC\V1\Spec_64.mat'];...
+            ['..\..\Data\auditory_phonetic_linguistic_feauturs\' ...
+                'Montreal_forced_aligner\Phon_featur_V1.mat']};
+%The 'stimtype_label' field specifies the unique identifier or field 
+% name for each input file
+        conf_model.stimtype_label={'SPEC';'stim'};
+        
+% Name of the stim file in during the analysis
         conf_model.stimtype = {'Spec_V1';'Phon_featur_V1'};
-        %conf_model.stimband = {[1:15]}; % selet
+        
+%The 'stimband' field specifies a subset of stimulus channels to include 
+% in the analysis. If not defined, all available channels from each 
+% stimulus file will be used by default. When it is used for one file, 
+% it is necessary to explicitly define 'stimband' for every stimulus 
+% file included in the analysis.       
+        %conf_model.stimband = {[1:15],[1:15]}; % selet
+
+
     % which Stimuli or combination of stimuli should be used 
         conf_model.stories=[1,2,3,4,5,6];
     % setting related to mergeing stiumli
         conf_model.merge_stories=false;
         %conf_model.merge_stories_list=[1];
         %conf_model.merge_stories_def.SM1=[1,2,3,4,5,6];
-    % How the stimulus is alight to the neural dat: eg. using only
-    %  the first trigger'first' or an interolation of all 'interpolate'
-        conf_model.aligne_type ='interpolate';
-    % stories are randomly reorder (onlyused for testing) 
-        conf_model.suffel_stories= "nan";  %'perm','rand', 'reverse'
+
+    % detrending of the stim data       
+        conf_model.detrend_type_stim='nan';
+%% ------------------------------------------------------------------------
+% Permutaion setting
+%--------------------------------------------------------------------------
+    conf_model.perm_an=true;  
+    % works only in  the combination of mode "new" 
+    conf_model.perm_type='cycel';  
+    % currently only cycel supported 
+    % "local_shuffel" ()experminetal 
+    % 'nan' no permuation
+    conf_model.perm_N=100; 
+    % Number of permuation 
+    conf_model.perm_fixed_channel = {[1:19],[]
+                                      ;[],[1:18]}.';...
+    % Determines which input should not be permuted. Each column 
+    % corresponds to a different model, and each row corresponds 
+    % to a different input type. The index array identifies which 
+    % channel of the multichannel input should be considert. 
+
+
+
+%% ------------------------------------------------------------------------
+% defining how the stimulus is alight to the neural dat
+%-------------------------------------------------------------------------
+    %  the first trigger 'first' or an interolation of all 'interpolate'
+  
+    conf_model.aligne_type ='interpolate';
+
                                   
 %% ------------------------------------------------------------------------
 % mTRF Model perameter 
@@ -88,9 +150,11 @@
 %% ------------------------------------------------------------------------                                                           
 % regularisation settings (lambda) 
 %--------------------------------------------------------------------------
-    conf_model.lambdas_mode="simulation"; 
-    % "cross_validation","simulation"
-
+    conf_model.lambdas_mode="simulation";  % Method used to determine the 
+                                           % optimal ridge parameter.
+                                           % "cross_validation",
+                                           % "simulation"
+   
     conf_model.lambdas = cat(2,10.^(-2:1/3:9));
         % test values of the  
         % WARNING a larger set of lambdas is slower.
@@ -107,29 +171,13 @@
         %conf_model.lambda_settings.chan_N=64;
         conf_model.lambda_settings.Noise_level=16;
 
-%% ------------------------------------------------------------------------
-% Permutaion setting
-%--------------------------------------------------------------------------
-    conf_model.perm_an=true;  
-    % works only in  the combination of mode "new" 
-    conf_model.perm_type='cycel';  
-    % currently only cycel supported 
-    % "local_shuffel" ()experminetal 
-    % 'nan' no permuation
-    conf_model.perm_N=100; 
-    % Number of permuation 
-    conf_model.perm_fixed_channel = {[1:19],[],[]
-                                      ;[],[1:18],[]}.';...
-    % Determines which input should not be permuted. Each column 
-    % corresponds to a different model, and each row corresponds 
-    % to a different input type. The index array identifies which 
-    % channel of the multichannel input should be considert. 
+
  
    
 %% ------------------------------------------------------------------------
 % Decomposing input spaces (experimental)
 %-------------------------------------------------------------------------- 
-    conf_model.corr_correction_mtrf=true;
+    conf_model.corr_correction_mtrf=false;
     conf_model.corr_correction_mtrf_replace='append';
     %Determines whether the predicted dependent channel should be appended 
     %to the input ('append'), have the original dependent channel replaced 
