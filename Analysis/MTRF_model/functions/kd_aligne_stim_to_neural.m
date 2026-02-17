@@ -25,17 +25,21 @@ function [stim_data_all,stim_dis] = kd_aligne_stim_to_neural(stim,neural,conf,S_
 % ***stim_dis***
 % arry dicribing which channel contaiin wht type of stimulus information
 % --------------------------------------------------------------------------
-%***warning*** in the case of a time trace being given this function
-% assumes that the time trace was lowpass filter
-% 14.07.2025 KD 
-% stiluis are fix  of stim_timetraces are alwasy asumend to have
-% less channels Ttahn sampel points
-% 31.07.2025 KD 
-% corrleation betwen diffent stimuls types
-% 12.11.2025 KD (improved coments) 
+%***warning*** If a time trace is provided, this function assumes that it 
+% was low-pass filtered during preprocessing to avoid aliasing. Therefore, 
+% the function does not check for aliasing here.
+
+
+
+
 %--------------------------------------------------------------------------
 %% set defaults used for lamda simulation
 %--------------------------------------------------------------------------
+%***Warning*** This function is also called during the simulation of the 
+% lambda parameter, during which no neural data is available. Therefore, 
+% the first section creates dummy variables for the neural data to ensure 
+% format compatibility between the two situations.
+
 if size(neural,1)==0
    % no neural mean the analysis is hanadling a simulation 
     neural.stories=1:6;
@@ -49,36 +53,61 @@ if size(neural,1)==0
         end
         neural.data{ii_story}=zeros(floor(tmax*...
             neural.fs/stim{1}.fs),1);
-        neural.Trigger_times.(['S' num2str(ii_story)])=[1,2,3,4,5,6];
-        neural.audiotime_offset.(['S' num2str(ii_story)])=[0,0,0,0,0,0];
+        % assumes to clock drift is present beween the stimlus and redoder
+        % data 
+        neural.Trigger_times.(['S' num2str(ii_story)])=...
+            conf.Trigger_times_sim  ;
+        neural.audiotime_offset.(['S' num2str(ii_story)])= ...
+        conf.audiotime_offset_sim[0,0,0,0,0,0];
     end
 
 end
+
+
+
 
 %--------------------------------------------------------------------------
 %% main function 
 %--------------------------------------------------------------------------
 
 for ii_story= intersect(conf.index_S_names,neural.stories   )
-    % configureing the outpu struct
+    %% configureing the output struct
     stim_data_all.(['S' num2str(ii_story)])=[];
     stim_dis.(['S' num2str(ii_story)])={};
-    % This fits a linear model to account for any potential
-    % clock drifts.
-    T_i=neural.Trigger_times.(['S' num2str(ii_story)]);
+    %% This fits a linear model to account for potential clock drifts. It 
+    %  is only applied when align_type is set to 'interpolate.'
+   
+    T_i=neural.Trigger_times.(['S' num2str(ii_story)]);       
+                        % expect trigger times 
     T_0=T_i+neural.audiotime_offset.(['S' num2str(ii_story)]);
-    m=fitlm(T_0,T_i);
+                        % observed trigger times 
+    m=fitlm(T_0,T_i);   % olibear model  
+
+
     for i=1: size(stim,2)
+        %Loops through all stimulus representations defined in the files 
+        % stimpath, stimtype, and stimtype_label, and creates an array 
+        % matching the size of the EEG recording, with the stimulus aligned
+        % to the EEG data.
+        % It can courrently aligne two types of inpuit the first being a 
+        % time trace, and the other is a list of evenets 
+        
         time_neural= 1/neural.fs*[0:size(neural.data{ii_story},1)-1];
+        
         switch stim{i}.type
             case'time_trace'
                 stim_data= stim{i}.(['S' num2str(ii_story)]);
-                if isfield(conf,'stimband')
-                    stim_data=stim_data(:,conf.stimband{i});
-                end
-                % TRansposing if nessary
+          
+                % Transposing if necessary to ensure consistent data shapes 
                 if size(stim_data,1)>size(stim_data,2)
                     stim_data=stim_data.';
+                end
+
+                % Can be used to select a subsection of the stimulus channel, 
+                % e.g., only the low frequencies of the spectrograms. 
+                % Defaulst to all channel 
+                if isfield(conf,'stimband')
+                    stim_data=stim_data(:,conf.stimband{i});
                 end
                 % zero padding
                 % this asumeing thas ther was no stimlus in the second
@@ -104,17 +133,23 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
                 catch
                     disp('aligmenet has fails')
                 end
+            
             case 'event'
-
                 cn=size(stim{i}.(['S' num2str(ii_story)])(1).vector,2);
                 stim_data_fist=zeros(cn, size(neural.data{ii_story},1)+15);
                 stim_data_inter=zeros(cn, size(neural.data{ii_story},1)+15);
                 temp=stim{i}.(['S' num2str(ii_story)]);
 
-
+              
+                % Compute the optimal time points for the event at the 
+                % MTRF model sampling rate  
                 tf=round(([temp.latency]/stim{i}.fs)*neural.fs)+11;
                 ti=round(m.feval([temp.latency]/stim{i}.fs)*neural.fs)+11;
                 x=reshape([temp(:).vector],cn,size(temp,2));
+                
+                % Can be used to select a subsection of the stimulus channel, 
+                % e.g., only the low frequencies of the spectrograms. 
+                % Defaults to all channel 
                 if isfield(conf,'stimband')
                     x=x(conf.stimband{i},:);
                 end
@@ -126,7 +161,7 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
              
             
         end
-
+        %% chosing  which alignee menet typoe shoudl be 
         switch conf.aligne_type
             case 'first'
                 stim_data=stim_data_fist;
@@ -142,13 +177,11 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
         end
 
 
-        %  Standardise neural data (preserving the ratio between channels of)
-  
-        stim_data_all.(['S' num2str(ii_story)])=...
+        % Standardize neural data while preserving the ratio between 
+        % channels of the same representation.
+            stim_data_all.(['S' num2str(ii_story)])=...
             cat(1,stim_data_all.(['S' num2str(ii_story)]),...
             stim_data/mean(std(stim_data.')));
-
-
 
 
         % attaching the correct abount of lable to the out put

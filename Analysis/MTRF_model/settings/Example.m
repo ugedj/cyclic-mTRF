@@ -34,13 +34,14 @@
 %% ------------------------------------------------------------------------
 % defining the neuraldata input to the mode (EEG/MEG)
 %--------------------------------------------------------------------------
+
+   
     %Specifies the sampling rate of the EEG data used for mTRF modeling. 
     % Warning: This rate must match the sampling rate used during EEG 
     % preprocessing, as there is no automated consistency check 
     % implemented. Discrepancies may result in errors or invalid model 
     % results.
-    conf_model.fs=64;    
-
+        conf_model.fs=64;    
     % Which subset of channels to use
         conf_model.chansToRun = 1:64;%{1:64,1:32}
      % Where to find the neural data
@@ -49,7 +50,7 @@
 
     % configuring ICA space  
         conf_model.ICA_space=true;  % ture -> analysis in ICA space
-                                    % false -> analysis in sensor space
+                                    % false -> analysis in (EEG/MEG)sensor space
     % Where to find the ICA data 
         conf_model.path_ICA='..\..\Data\EEG\CND_ICA\';
     % Detrending the data.
@@ -78,6 +79,9 @@
         
 % Name of the stim file in during the analysis
         conf_model.stimtype = {'Spec_V1';'Phon_featur_V1'};
+
+% detrending of the stim data       
+        conf_model.detrend_type_stim='nan';
         
 %The 'stimband' field specifies a subset of stimulus channels to include 
 % in the analysis. If not defined, all available channels from each 
@@ -85,17 +89,132 @@
 % it is necessary to explicitly define 'stimband' for every stimulus 
 % file included in the analysis.       
         %conf_model.stimband = {[1:15],[1:15]}; % selet
+%--------------------------------------------------------------------------
+%% selecting stoires 
+%--------------------------------------------------------------------------
+%The cyclic mtrf toolbox allows for either processing a selection of i
+% ndividual stories or processing groups of multiple stories within the 
+% same models. However, merged stories are currently only supported in the 
+% ICA space and NOT in the PCA space.
 
-
-    % which Stimuli or combination of stimuli should be used 
+   % A)  selecting individual stories 
+        % Which stories should be used? Each story is fitted with a 
+        % different model. 
         conf_model.stories=[1,2,3,4,5,6];
-    % setting related to mergeing stiumli
-        conf_model.merge_stories=false;
-        %conf_model.merge_stories_list=[1];
-        %conf_model.merge_stories_def.SM1=[1,2,3,4,5,6];
 
-    % detrending of the stim data       
-        conf_model.detrend_type_stim='nan';
+   % B) merging stoire 
+        % Which story list should be used? Each story list is fitted with a
+        % different model.  Each story list has to be defined as a field 
+        % in struct conf_model.merge_stories_def.
+    
+        conf_model.merge_stories=false;     % set to true to preoses 
+                                            % merged stoires 
+        %conf_model.merge_stories_list=[1]; % Specfies wwhich list of merges 
+                                            % should be anyslies  
+        
+        %Defining tghe lists of stores    
+
+        %conf_model.merge_stories_def.SM1=[1,2,3,4,5,6];  
+                                            % (all stories merged)
+        %conf_model.merge_stories_def.SMX=[x,x,x,x];      
+                                            % (only stories x,x,x,x merged)
+
+%% ------------------------------------------------------------------------
+% defining how the stimulus is alight to the neural dat
+%-------------------------------------------------------------------------
+    %The toolbox aligns EEG/MEG or other neural recordings to the auditory 
+    % stimuli using either only the first trigger or by interpolating all 
+    % triggers. Using all triggers is generally recommended to safeguard 
+    % against possible clock drifts.
+   
+    conf_model.aligne_type ='interpolate';  % options 'interpolate" 'first' 
+
+                     
+    % Note: Regardless of downsampling, alignment is performed using the 
+    % recording's sampling rate. Therefore, it can benefit from stimulus 
+    % representations at a higher frequency than the mTRF model's sampling 
+    % rate.
+             
+%% ------------------------------------------------------------------------
+% mTRF Model perameter 
+%--------------------------------------------------------------------------
+ %The toolbox contains two modeling approaches. The older model transforms 
+ % and configures a conventional mTRF model, executing it using the 
+ % original toolbox provided by Crosse et al. However, this only works 
+ % if the original toolbox supports the selected settings. It is intended 
+ % primarily for cross-referencing old results.
+
+ %In contrast, the new mode uses recently written functions to optimize the 
+ % analysis for modern computer hardware and supports most settings providet 
+ % here  
+    conf_model.mode='new';
+  
+    % TRF hyperparameters
+        conf_model.tmin = -200; %(in ms)
+        conf_model.tmax = 600;  %(in ms)
+    % chosing the model type (currently only avilabel in the old mode)    
+        conf_model. dirTRF = 1; % 1=Forward TRF model  
+                                % -1=backwards TRF model 
+   %Seiiting relatetd to how the data is sperated in k-kolds   
+        conf_model.folds=[6];
+        conf_model.partitiontype='multiwindow_denoise';  
+   %'standard'(k segmants comprsing each only of on sub-segment)
+        conf_model.subsegment_size=64;  % in sampel  
+   % artifactrejection 
+        conf_model.z_lim=5;  
+
+
+
+   % settings used fore testing(pleas irgnor)     
+        conf_model.zeropadd_partitions=false;    
+        % all subsegements are zero padded(only) 
+        conf_model.zeropadd_partitions_length=53;
+        % length of the zero padding in sampel points   
+        conf_model.autocorr_padding=false;       
+        % only intend for testing 
+
+
+
+%% ------------------------------------------------------------------------                                                           
+% regularisation settings (lambda) 
+%--------------------------------------------------------------------------
+   %The cyclic MTRF model in the new processing framework supports two 
+   % estimation methods: k-fold cross-validation and numerical simulation. 
+   % For reasons outlined in the accompanying manuscript, we generally 
+   % recommend using numerical simulation.
+    
+    conf_model.lambdas_mode="simulation";  % Method used to determine the 
+                                           % optimal ridge parameter.
+                                           % "cross_validation",
+                                           % "simulation"
+   %Candidate values for the ride parameter: Both numerical simulation and 
+   % cross-validation can only select from this set of values. To ensure 
+   % robust results, manually verify that the estimated ride parameter 
+   % does not always fall at the edge of the value set. Note: Using a 
+   % larger set of lambda values can significantly slow down computation. 
+   % If you do not wish to use OLS, set the lambda value to 0.
+    conf_model.lambdas = cat(2,10.^(-2:1/3:9));
+ 
+%% simulation settings (will be ignored in cross-validation)
+ 
+   
+        conf_model.lambda_settings.N=36;   % number of 
+        % 
+        conf_model.lambda_settings.w_type="rand";
+        %w-Type determines which type of convolution kernel is assumed 
+        %during the simulation of the ride parameter  
+        %   -"rand" fully random(nomral) matrix  
+        %   -"rand" fully random(nomral) matrix
+        conf_model.lambda_settings.noisetype='normal';
+        %conf_model.lambda_settings.chan_N=64;
+        conf_model.lambda_settings.Noise_level=16;
+        
+        % technicla defaults don not 
+        % Enter the average trigger offset times here to adjust for 
+        % clock drifts. If unsure, do not change the preset values.
+        conf_model.Trigger_times_sim=[1,2,3,4,5,6];
+        conf_model.audiotime_offset_sim=[0,0,0,0,0,0];
+        conf_model.validation_label=1;
 %% ------------------------------------------------------------------------
 % Permutaion setting
 %--------------------------------------------------------------------------
@@ -113,71 +232,20 @@
     % corresponds to a different model, and each row corresponds 
     % to a different input type. The index array identifies which 
     % channel of the multichannel input should be considert. 
-
-
-
-%% ------------------------------------------------------------------------
-% defining how the stimulus is alight to the neural dat
-%-------------------------------------------------------------------------
-    %  the first trigger 'first' or an interolation of all 'interpolate'
-  
-    conf_model.aligne_type ='interpolate';
-
-                                  
-%% ------------------------------------------------------------------------
-% mTRF Model perameter 
-%--------------------------------------------------------------------------
-    conf_model.mode='new';
-    % TRF hyperparameters
-        conf_model.tmin = -200; %(in ms)
-        conf_model.tmax = 600;  %(in ms)
-        conf_model. dirTRF = 1; % 1=Forward TRF model  
-                                %-1=backwards TRF model 
-   %Seiiting relatetd to how the data is sperated in k-kolds   
-        conf_model.folds=[6];
-        conf_model.partitiontype='multiwindow_denoise';  
-   %'standard'(k segmants comprsing each only of on sub-segment)
-        conf_model.subsegment_size=64;  % in sampel  
-   % artifactrejection 
-        conf_model.z_lim=5;  
-   % settings used fore testing(pleas irgnor)     
-        conf_model.zeropadd_partitions=false;    
-        % all subsegements are zero padded(only) 
-        conf_model.zeropadd_partitions_length=53;
-        % length of the zero padding in sampel points   
-        conf_model.autocorr_padding=false;       
-        % only intend for testing 
-%% ------------------------------------------------------------------------                                                           
-% regularisation settings (lambda) 
-%--------------------------------------------------------------------------
-    conf_model.lambdas_mode="simulation";  % Method used to determine the 
-                                           % optimal ridge parameter.
-                                           % "cross_validation",
-                                           % "simulation"
-   
-    conf_model.lambdas = cat(2,10.^(-2:1/3:9));
-        % test values of the  
-        % WARNING a larger set of lambdas is slower.
-        % lambdas=0 corresponsd to OLS
-    conf_model.validation_label=1;
-    % simulation setting
-        conf_model.lambda_settings.N=36;
-        conf_model.lambda_settings.w_type="rand";
-        %w-Type determines which type of convolution kernel is assumed 
-        %during the simulation of the ride parameter  
-        %   -"rand" fully random(nomral) matrix  
-        %   -"rand" fully random(nomral) matrix
-        conf_model.lambda_settings.noisetype='normal';
-        %conf_model.lambda_settings.chan_N=64;
-        conf_model.lambda_settings.Noise_level=16;
-
-
  
    
 %% ------------------------------------------------------------------------
 % Decomposing input spaces (experimental)
 %-------------------------------------------------------------------------- 
-    conf_model.corr_correction_mtrf=false;
+    %Warning: This section contains only experimental approaches to 
+    % regrouping the input channels. They are not fully supported yet and 
+    % should be used only after careful review of the code.
+    % 
+    conf_model.corr_correction_mtrf=false;  % These two parameters should 
+    conf_model.corr_correction=false;       % remain set to FALSE unless 
+                                            % you are certain of their purpose.
+
+    %% These parameters will be ignored if the above parameters are set to false.
     conf_model.corr_correction_mtrf_replace='append';
     %Determines whether the predicted dependent channel should be appended 
     %to the input ('append'), have the original dependent channel replaced 
@@ -187,6 +255,6 @@
     % corresponds to a different model, and each row corresponds 
     % to a different input type. The index array identifies which 
     % channel of the multichannel input should be considert. 
-    conf_model.corr_correction=false;
+   
     % experminatl feature not fully supported 
 
