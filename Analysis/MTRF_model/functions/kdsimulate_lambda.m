@@ -5,16 +5,21 @@ function lamda_model= kdsimulate_lambda(stim,conf_model)
 % The configurations of the simulation are determined by the settings file. 
 % See the example for details.   
 
-% 12.11.2025 KD
 
+% aligning the stimuli to the sampling rate of the model 
 stim_datai=kd_aligne_stim_to_neural(stim,[],conf_model,'All');
 conf=conf_model.lambda_settings;
+
+
+
 for jj= conf_model.index_S_names
-
     [index,index_pi,S_ID,S_ID_l]= get_label(stim_datai,conf_model,jj);
-    % steup model
-    disp(['satring siulation for storiz' S_ID] )
+    disp(['Starting simulation for the regularization parameter used ' ...
+        'during mTRF modeling of story ' S_ID '.'] )
+    
 
+    %% The setup model:
+    %  automatically uses the same mTRF settings as the main experiment.
     tmin=conf_model.tmin/1000;
     tmax=conf_model.tmax/1000;
     fs=conf_model.fs;
@@ -22,14 +27,27 @@ for jj= conf_model.index_S_names
     index_tmin=floor(tmin*fs);
     index_tmax=ceil(tmax*fs);
     nlags=index_tmax-index_tmin +1;
-    %% stimulus
+    
+    %% Partitioning the stimulus for the numerical simulation of the  rider
+    % regression parameter
     conf_modelt=conf_model;
     conf_modelt.perm_N=conf.N+1;
+    [stim_data,sobs,~,~,sobs_perm]= kdpartition2(stim_datai,...
+                                                [],...
+                                                index,...
+                                                index_pi,...
+                                                S_ID_l,...
+                                                conf_modelt);
 
-    [stim_data,sobs,~,~,sobs_perm]= kdpartition2(stim_datai,[],index,index_pi,S_ID_l,conf_modelt);
 
-    %surgoage data
-    n_x=size(stim_data,1);
+    n_x=size(stim_data,1);             % size of the stimulus input
+
+    % Defines the convolution kernel used to compute the signal component 
+    % of the surrogate data. The toolbox currently supports two types: 
+    % a fully random version ("rand"), and a version with a forced distinct
+    %  generator ("experimental").
+
+ 
     switch conf.w_type
         case "experimantal"
             w1=  exp(-((index_tmin:index_tmax) -15).^2/50);
@@ -53,12 +71,12 @@ for jj= conf_model.index_S_names
     end
 
     wt=w;
-    %%
-    %compleeten the cycel
+    %% compleeten the cycel
     switch conf_model.perm_type
         case'cycel'
-
-            stim_data=cat(2,stim_data(:,end-index_tmax:end),stim_data,stim_data(:,1:-index_tmin-1));
+            stim_data=cat(2,stim_data(:,end-index_tmax:end),...
+                            stim_data,...
+                            stim_data(:,1:-index_tmin-1));
             X_spect=lagGen( stim_data.',[index_tmin:index_tmax],0,1);
 
             X_spect= cat(1,X_spect,X_spect);
@@ -75,10 +93,6 @@ for jj= conf_model.index_S_names
 
     end
 
-    if isfield(conf_model,'Mil')
-        X_spect= X_spect + X_spect.* X_spect*conf_model.Mi;
-         X_spect=X_spect/rms(rms(X_spect));  % rescaling
-    end
 
     M = regmat(size(X_spect,2),'ridge')*conf_model.fs;
     n_lamda= size(conf_model.lambdas,2);

@@ -4,7 +4,6 @@ function   kdsave(conf_model,accepted,rAll,rAll_val,modelAll,lamda_model)
 % prediction, analysis, or further refinement, without the need to retrain 
 % it from scratch.
 
-% 12.11.2025 KD
 
 svpath=['..\..\Data\model\kdmrtf_modelsV10\' conf_model.namm '\' conf_model.nammc];
         mkdir(svpath)

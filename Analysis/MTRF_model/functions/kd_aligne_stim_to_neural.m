@@ -58,13 +58,10 @@ if size(neural,1)==0
         neural.Trigger_times.(['S' num2str(ii_story)])=...
             conf.Trigger_times_sim  ;
         neural.audiotime_offset.(['S' num2str(ii_story)])= ...
-        conf.audiotime_offset_sim[0,0,0,0,0,0];
+        conf.audiotime_offset_sim;
     end
 
 end
-
-
-
 
 %--------------------------------------------------------------------------
 %% main function 
@@ -161,6 +158,7 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
              
             
         end
+
         %% chosing  which alignee menet typoe shoudl be 
         switch conf.aligne_type
             case 'first'
@@ -203,7 +201,7 @@ end
         temp(jj)=stim_data_all.(['S' num2str(conf.index_S_names(jj)) '_mean_corr']);
     end
     stim_data_all.([S_ID '_mean_corr'])= mean(temp);
-    %stim_data_all.(S_ID )= mean(temp);
+ 
 
 
 

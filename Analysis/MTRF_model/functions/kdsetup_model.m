@@ -55,10 +55,7 @@ if conf(1).perm_an
     conf=interate_out(conf,'perm_fixed_channel','fixed_chan');
 end
 conf=interate_out(conf,'ICA_space','ICA');
-
 conf=interate_out(conf,'corr_correction','corr_correction');
-
-
 conf=interate_out(conf,'stimtype','stimtype');
 
 

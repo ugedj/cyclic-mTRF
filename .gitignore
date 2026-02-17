@@ -69,3 +69,4 @@ Analysis/EEG_pre/settings/*
 !Analysis/EEG_pre/settings/segmenting_default.m
 Analysis/MTRF_model/settings/*
 !Analysis/MTRF_model/settings/Example.m
+/Data/model/kdmrtf_modelsV10/Example

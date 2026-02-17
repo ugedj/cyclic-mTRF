@@ -197,16 +197,17 @@
  
 %% simulation settings (will be ignored in cross-validation)
  
+
+
    
         conf_model.lambda_settings.N=36;   % number of 
-        % 
+       
         conf_model.lambda_settings.w_type="rand";
         %w-Type determines which type of convolution kernel is assumed 
         %during the simulation of the ride parameter  
         %   -"rand" fully random(nomral) matrix  
         %   -"rand" fully random(nomral) matrix
         conf_model.lambda_settings.noisetype='normal';
-        %conf_model.lambda_settings.chan_N=64;
         conf_model.lambda_settings.Noise_level=16;
         
         % technicla defaults don not 
@@ -218,17 +219,25 @@
 %% ------------------------------------------------------------------------
 % Permutaion setting
 %--------------------------------------------------------------------------
+    % Configures the settings of the permutation analysis. 
+    % Please refer to the accompanying manuscript for a detailed explanation
+    % of how to adjust these appropriately.
+
     conf_model.perm_an=true;  
     % works only in  the combination of mode "new" 
     conf_model.perm_type='cycel';  
     % currently only cycel supported 
-    % "local_shuffel" ()experminetal 
+    % "local_shuffel" (experminetal) 
     % 'nan' no permuation
     conf_model.perm_N=100; 
-    % Number of permuation 
-    conf_model.perm_fixed_channel = {[1:19],[]
-                                      ;[],[1:18]}.';...
-    % Determines which input should not be permuted. Each column 
+    % Number of permuation (Please consider the longest autocorrelation 
+    % length of the stimulus representation when adjusting this parameter.)
+
+
+    conf_model.perm_fixed_channel = {[1:19],[]      % first  model
+                                      ;[],[1:18]... % second model 
+                                      }.';...
+    % Determins which input should not be permuted. Each column 
     % corresponds to a different model, and each row corresponds 
     % to a different input type. The index array identifies which 
     % channel of the multichannel input should be considert. 
