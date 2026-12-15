@@ -56,4 +56,5 @@ if ~isfield(conf_model,'subsegment_size')
     conf_model.subsegment_size=0;
 end
 
+
 end

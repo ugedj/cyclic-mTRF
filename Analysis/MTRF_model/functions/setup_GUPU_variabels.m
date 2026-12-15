@@ -20,18 +20,26 @@ arg.method="ridge";
 %% applz ICA
 if conf_model.ICA_space
     if ~conf_model.merge_stories
-        unmix=neural_ICA.weights{1}*neural_ICA.sphere{1};
+        iii=str2num(S_ID(2:end)); %fixed 8.7.2026  old 
+       
+        unmix=neural_ICA.weights{iii}*neural_ICA.sphere{iii};
         resp=(unmix*neural.').';
     else
-        unmix=neural_ICA.(S_ID).weights*neural_ICA.(S_ID).sphere;
+        unmix=neural_ICA.(S_ID).weights{1}*neural_ICA.(S_ID).sphere{1};
         resp=(unmix*neural.').';
     end
 else
     unmix=1;
     resp=neural;
 end
-mix=eye(size(unmix,1))/unmix;
 
+mix=eye(size(unmix,1))/unmix;
+if conf_model.back_projection
+    switch conf_model.back_projection_type
+        case"rejet_top_3"
+            mix(:,1:3)=zeros(size(mix,1),3);
+    end
+end
 
 
 
@@ -73,8 +81,28 @@ xvar = unique(xvar);
 yvar = unique(yvar);
 nreg = numel(conf_model.lambdas);
 nfold = numel(x);
+switch conf_model.perm_type
+    case'cycel_val_indep'
 
-nvar = xvar*numel(lags)+1;
+            switch conf_model.corr_correction_mtrf_replace
+                case {'remove','remove_nr'}
+                    nvar = xvar*numel(lags)+1;
+                case {'replace-indep', 'replace-indep_nr'}
+                    nvar = 2*sum(~conf_model.independent_channel)*numel(lags)+1;
+                case 'replace-dep'
+                    nvar = (sum(~conf_model.independent_channel)+sum(conf_model.independent_channel))*numel(lags)+1;
+                case {'append' ,'append_nr'}
+                    nvar = (2*sum(~conf_model.independent_channel)+sum(conf_model.independent_channel))*numel(lags)+1;
+                case {'pred','replace-dep-val'}
+                    nvar = sum(~conf_model.independent_channel)*numel(lags)+1;
+                case {'replace-dep-val-multi'}
+                            nvar = size( conf_model.w_red_L,2)*sum(~conf_model.independent_channel)*numel(lags)+1;
+
+            end
+        %nvar = 2*sum(~conf_model.independent_channel)*numel(lags)+1;
+    otherwise
+        nvar = xvar*numel(lags)+1;
+end
 nlag = 1;
 
 
@@ -98,6 +126,7 @@ if strcmp(conf_model.perm_type,'cycel')
     x=cat(1,x(end-tmax:end,:),x,x(1:-tmin-1,:));
     xlag= lagGen(x,lags,0,1);
     xlag= cat(1,xlag,xlag);
+    
 else
     xlag= lagGen(x,lags,arg.zeropad,1);
 end

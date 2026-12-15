@@ -22,8 +22,9 @@ catch
     run config_defaults
 end
 
+
 %% loading subject info
-load('../../Data/PI.mat')
+load('PI.mat')
 %% loading libaries
 addpath (strcat(lib_path, '/cnsp_utils'))
 addpath (strcat(lib_path, '/cnsp_utils/cnd'))

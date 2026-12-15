@@ -11,6 +11,3 @@ NoiseTools
 cnps_utils
 	https://github.com/CNSP-Workshop/CNSP-resources/tree/main/CNSP/libs/cnsp_utils
 	downloaded 03.07.2025 by KD
-fieldtrip
-	https://github.com/fieldtrip/fieldtrip
-	downloaded 03.07.2025 by KD

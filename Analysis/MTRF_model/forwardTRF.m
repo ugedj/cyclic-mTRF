@@ -15,17 +15,24 @@
 % in the subject line of your email.
 % "kodap95gmail.com"
 %
-% 12.10.2025 KD
 
 %% Some basic setup
 % loads all relevant functions
-run("config_default.m")
+
+try
+     run("config.m")
+catch
+    run("config_default.m")
+end
+
+
 run("functions\setup.m")
-global Model_name_L
+global Model_name_L pool_flag ;
 for Model_name=Model_name_L
     % loops diffent settings files
-    conf_model_a=kdsetup_model(Model_name{1});
-    for i= 1:size(conf_model_a,2)
+    
+    conf_model_a=kdsetup_model(Model_name{1}); 
+    for i=  1:2 %1:size(conf_model_a,2)
         % loops diffent moddels in the same setting files
 
         tic
@@ -38,10 +45,10 @@ for Model_name=Model_name_L
 
         %% parfor
         disp(datetime)
-        if  false %conf_model.parpool_sub
+        if  pool_flag
             parfor (iiSub_l = 1:size(conf_model.Sub,2))
-                %runs multiple participants in parallel, adjust "setup.m" If
-                % memory is not properly utilized
+                %runs multiple participants in parallel, adjust "setup.m" 
+                % If memory is not properly utilized
 
                 iiSub=conf_model.Sub(iiSub_l);
                 ID=['Sub' num2str(iiSub)];
@@ -53,17 +60,30 @@ for Model_name=Model_name_L
                 neural = kdload_neural(conf_model,ID);
                 for jj = conf_model.index_S_names
                     S_ID=conf_model.S_names{jj};
+                    disp(['The analysis of the subject(' ID ') story' S_ID ' is started.'])
                     try
-                        % temporally aligning neueral stimulus data and downsamplin simulus and
-                        stim_data=kd_aligne_stim_to_neural(stim,neural,conf_model,S_ID);
-                        % TRF crossvalidation - determining optimal regularisation parameter
+                        % temporally aligning neueral stimulus data and 
+                        % downsamplin simulus and
+                        stim_data=...
+                         kd_aligne_stim_to_neural(stim,neural,...
+                                                   conf_model,...
+                                                   S_ID,ID);
+                        % TRF crossvalidation - determining optimal 
+                        % regularisation parameter
                         if ~strcmp(conf_model.mode,'new')
-
-                            [accepted_temp.(S_ID),rAll_temp.(S_ID),rAll_val_temp.(S_ID),modelAll_temp.(S_ID)] = old_mtrf(stim_data,neural,conf_model,jj);
+                            [accepted_temp.(S_ID),...
+                             rAll_temp.(S_ID),...
+                             rAll_val_temp.(S_ID),...
+                             modelAll_temp.(S_ID)] = ...
+                                old_mtrf(stim_data,neural,conf_model,jj);
 
                         else     %new% method of proccessing
                             % run a optimiyed mTRF model
-                            [accepted_temp.(S_ID),rAll_temp.(S_ID),rAll_val_temp.(S_ID),modelAll_temp.(S_ID)] = GPU_mtrf(stim_data,neural,neural_ICA,conf_model,jj);
+                            [accepted_temp.(S_ID),...
+                             rAll_temp.(S_ID),...
+                             rAll_val_temp.(S_ID),...
+                             modelAll_temp.(S_ID)] = ...
+                            GPU_mtrf(stim_data,neural,neural_ICA,conf_model,jj);
                         end
 
                     catch
@@ -71,6 +91,7 @@ for Model_name=Model_name_L
                         x=1;%log(S_ID)=1
                     end
                 end
+                disp(['The analysis of the subject(' ID ') is completed.'])
                 rAll(iiSub_l) = rAll_temp;
                 rAll_val(iiSub_l)=rAll_val_temp;
                 modelAll(iiSub_l)=modelAll_temp;
@@ -78,8 +99,8 @@ for Model_name=Model_name_L
             end
         else
             for (iiSub_l = 1:size(conf_model.Sub,2))
-                %runs multiple participants in parallel, adjust "setup.m" If
-                % memory is not properly utilized
+                %runs multiple participants in parallel, adjust "setup.m" 
+                % If memory is not properly utilized
 
                 iiSub=conf_model.Sub(iiSub_l);
                 ID=['Sub' num2str(iiSub)];
@@ -91,17 +112,30 @@ for Model_name=Model_name_L
                 neural = kdload_neural(conf_model,ID);
                 for jj = conf_model.index_S_names
                     S_ID=conf_model.S_names{jj};
+                    disp(['The analysis of the subject(' ID ') story' S_ID ' is started.'])
                     try
-                        % temporally aligning neueral stimulus data and downsamplin simulus and
-                        stim_data=kd_aligne_stim_to_neural(stim,neural,conf_model,S_ID);
-                        % TRF crossvalidation - determining optimal regularisation parameter
+                        % temporally aligning neueral stimulus data and 
+                        % downsamplin simulus and
+                        stim_data=...
+                         kd_aligne_stim_to_neural(stim,neural,...
+                                                   conf_model,...
+                                                   S_ID,ID);
+                        % TRF crossvalidation - determining optimal 
+                        % regularisation parameter
                         if ~strcmp(conf_model.mode,'new')
-
-                            [accepted_temp.(S_ID),rAll_temp.(S_ID),rAll_val_temp.(S_ID),modelAll_temp.(S_ID)] = old_mtrf(stim_data,neural,conf_model,jj);
+                            [accepted_temp.(S_ID),...
+                             rAll_temp.(S_ID),...
+                             rAll_val_temp.(S_ID),...
+                             modelAll_temp.(S_ID)] = ...
+                                old_mtrf(stim_data,neural,conf_model,jj);
 
                         else     %new% method of proccessing
                             % run a optimiyed mTRF model
-                            [accepted_temp.(S_ID),rAll_temp.(S_ID),rAll_val_temp.(S_ID),modelAll_temp.(S_ID)] = GPU_mtrf(stim_data,neural,neural_ICA,conf_model,jj);
+                            [accepted_temp.(S_ID),...
+                             rAll_temp.(S_ID),...
+                             rAll_val_temp.(S_ID),...
+                             modelAll_temp.(S_ID)] = ...
+                            GPU_mtrf(stim_data,neural,neural_ICA,conf_model,jj);
                         end
 
                     catch
@@ -109,6 +143,7 @@ for Model_name=Model_name_L
                         x=1;%log(S_ID)=1
                     end
                 end
+                disp(['The analysis of the subject(' ID ') is completed.'])
                 rAll(iiSub_l) = rAll_temp;
                 rAll_val(iiSub_l)=rAll_val_temp;
                 modelAll(iiSub_l)=modelAll_temp;
@@ -125,7 +160,7 @@ for Model_name=Model_name_L
 
 end
 
-% shut down para pool
+% shut down the  pool
 delete(gcp('nocreate'))
 
 return;

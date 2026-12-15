@@ -29,7 +29,7 @@ end
 S_ID_l={};
 if conf_model.merge_stories
     index_pi=conf_model.merge_stories_def.(S_ID);
-    index=jj +6;
+    index=jj +  max(conf_model.stories);
     for jjj= 1:size(index_pi,2)
         S_ID_l{jjj}=['S' num2str(index_pi(jjj)) ];
     end

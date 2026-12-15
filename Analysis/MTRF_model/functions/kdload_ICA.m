@@ -7,7 +7,14 @@ function neural_ICA = kdload_ICA(conf_model,ID)
 if conf_model.ICA_space
     % if merge are loade later
     if ~conf_model.merge_stories
-        neural_ICA=load([conf_model.path_ICA ID '.mat']).neural;
+        if contains(conf_model.path_ICA,"%s") 
+            temp_paths=sprintf('sub-%03d',str2num(ID(4:end)));
+            temp_path = sprintf(conf_model.path_ICA,temp_paths);
+
+             neural_ICA=load([temp_path '/' ID '.mat']).neural;
+        else
+            neural_ICA=load([conf_model.path_ICA ID '.mat']).neural;
+        end
     else
         for i=conf_model.merge_stories_list
             S_ID =['SM' num2str(i)]

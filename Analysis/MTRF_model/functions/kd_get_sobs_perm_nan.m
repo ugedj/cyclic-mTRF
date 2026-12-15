@@ -1,4 +1,4 @@
-function [sobs_perm,fixed_chan] = kd_get_sobs_perm_cycel(sobs_perm,scale,sobs,fixed_chan,nlags,bias)
+function [sobs_perm,fixed_chan] = kd_get_sobs_perm_nan(sobs_perm,scale,sobs,fixed_chan,nlags,bias)
 %The sobs_perm object generates a matrix containing the configurations 
 % for permutation analysis.
 

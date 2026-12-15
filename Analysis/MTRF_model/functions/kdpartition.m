@@ -1,34 +1,21 @@
 function [stim_out,sobs_out,resp_out,accepted_out,sobs_perm_out] = kdpartition(stim_in,S_ID_in,resp_in,k,testfold,varargin)
-%MTRFPARTITION  Partition data into folds for cross-validation.
-%   [STRAIN,RTRAIN] = MTRFPARTITION(STIM,RESP,K) partitions the stimulus
-%   and response data into K equal folds for cross-validation. STIM and
-%   RESP are vectors or matrices of continuous data and are returned as
-%   K-by-1 cell arrays. To utilize all available data, the number of
-%   samples in each fold is rounded up and adjusted for in the size of the
-%   last fold. If K is not specified, it is set to 10 by default.
-%
-%   [STRAIN,RTRAIN,STEST,RTEST] = MTRFPARTITION(STIM,RESP,K,TESTFOLD) holds
-%   out the fold specified by TESTFOLD and returns it as a separate test
-%   set. If TESTFOLD is not specified, it is chosen at random by default.
-%
-%   [...] = MTRFPARTITION(...,'PARAM1',VAL1,'PARAM2',VAL2,...) specifies
-%   additional parameters and their values. Valid parameters are the
-%   following:
-%
-%       Parameter   Value
-%       'dim'       A scalar specifying the dimension to work along: pass
-%                   in 1 to work along the columns (default), or 2 to work
-%                   along the rows. Applies to both STIM and RESP.
-%       'equal'     A numeric or logical specifying whether to return folds
-%                   of equal size or use all available data: pass in 1 for
-%                   equal folds, or 0 to use all available data (default).
-%
-%   See also CVPARTITION, MTRFCROSSVAL.
-%
-%   mTRF-Toolbox https://github.com/mickcrosse/mTRF-Toolbox
 
-%   Authors: Mick Crosse <crossemj@tcd.ie>
-%   Copyright 2014-2024 Lalor Lab, Trinity College Dublin.
+
+%Implements the experimental decomposition of the input spaces and is a 
+% wrapper for the partition function 
+
+% ***Output 
+% -stim_data:  matrix containing the stimulus in the same shape as the 
+%              neural data 
+% - sobs       array indicationg weather a given time point is in the 
+%              validation set (-1) in one of the training sets (1-k)
+%              or was rejected as an artifact (0)
+% - neural     array of the neural data  
+% - sobs_perm  Array containing the information on how to construct 
+%              permutations used during the statistical analysis.
+%              Sobs is configured for local shuffle and will be overwritten   
+%              by the   wrapper function if necessary 
+
 
 % Parse input arguments
 arg = parsevarargin(varargin);
@@ -36,14 +23,12 @@ il=0;
 sobs_out=[];
 
 for S_ID= S_ID_in
+    % Looping over all stories in the merged list.
+
     S_ID=S_ID{1};
     il=il+1;
     stim=stim_in.(S_ID).';
     resp=resp_in{il} ;
-
-
-
-
 
     % Get dimensions
     xobs = size(stim,1);
@@ -57,14 +42,22 @@ for S_ID= S_ID_in
 
 
     accepted=-1; % default output;
-    % Generate training set
+
     switch arg.partitiontype
+        
+        %There are three different partition types currently supported.
+        % - The first corresponds to the conventional mTRF model.
+        % - The second segments the data into short epochs.
+        % - The third segments the data into short epochs and performs 
+        %   variance-based artifact rejection.
         case 'standard'
 
             % Define fold size
-        
-                fold = floor(xobs/k);
-     
+            
+                fold = floor(xobs/(k*arg.subsegment_size))*arg.subsegment_size;
+            if isnan(fold)
+                fold = floor(xobs/k); % fixed 15.10.2026
+            end
             for i = 1:k
                 idx = fold*(i-1)+1:min(fold*i,xobs);
                 if i~= testfold
@@ -74,10 +67,11 @@ for S_ID= S_ID_in
                 end
 
             end
-            sobs_perm=[0,0];
+            sobs_perm=sobs(1:arg.subsegment_size:end);
+            % sobs_perm=[0,0]
 
         case 'multiwindow'
-            fold_n= floor(xobs/(arg.subsegment_size*k))
+            fold_n= floor(xobs/(arg.subsegment_size*k));
             for i = 1:k*fold_n
                 idx = arg.subsegment_size*(i-1)+1:min(arg.subsegment_size*i,xobs);
                 if mod(i,k)+1~= testfold
@@ -86,6 +80,7 @@ for S_ID= S_ID_in
                     sobs(idx)=  -1*ones(1,size(idx,2));
                 end
             end
+            sobs_perm=sobs(1:arg.subsegment_size:end);
         case 'multiwindow_denoise'
             n_s= floor(xobs/(arg.subsegment_size));
             if arg.autocorr_padding
@@ -93,6 +88,7 @@ for S_ID= S_ID_in
             end
 
             vars=zeros(1,n_s);
+            %% testing only
             for i = 1:n_s
                 if ~arg.autocorr_padding
                     idx = arg.subsegment_size*(i-1)+1:min(arg.subsegment_size*i,xobs);
@@ -101,6 +97,7 @@ for S_ID= S_ID_in
                 end
                 vars(i)=mean(var(resp(idx,:)));
             end
+            %% artifact rejction
             v_mea=0;
             v_std=1e10;
             for i=1:100
@@ -112,15 +109,17 @@ for S_ID= S_ID_in
                 end
             end
             accepted= size(idx,2)/n_s;
-
+             
             idx_acpt=idx;
             fold_n=floor(size(idx,2)/k);
           
              if arg.perm_an
+                     
                 N_perm=arg.perm_N;
                 Map= zeros(N_perm,k);
                 sobs_perm=zeros(N_perm,max(idx_acpt(1:k*fold_n)));
              else
+                 %% set default in case of no permutation  
                  sobs_perm=[0,0];
              end
             for ii = 1:k*fold_n
@@ -134,32 +133,24 @@ for S_ID= S_ID_in
                         indexmap=Map(1,:)>0;
                         folds_l=Map(1,indexmap);
                         for iperm=2:N_perm
-                            
-                            %out = randperm(k-1);
-                            % while any(out==(1:k-1))
-                            %     out = randperm(k-1);
-                            % end
-                            
+ 
                             Map(iperm,indexmap)=folds_l(randperm(k-1));
                             Map(iperm,Map(1,:)==-1)=-1;
-                            %Map(iperm,Map(iperm,:)==testfold)=-1;
                         end
                     end
                     sobs_perm(:,i)=Map(:,temp_i);
                 end
-                
+                 
                 if ~arg.autocorr_padding
+                    %% normal mode 
                     idx = arg.subsegment_size*(i-1)+1:min(arg.subsegment_size*i,xobs);
                     if temp_i~= testfold
                         sobs(idx)=  temp_i*ones(1,size(idx,2));
                     else
                         sobs(idx)=  -1*ones(1,size(idx,2));
                     end   
-
                 else
-                    % autocorrelation
-                    
-                    
+                    %% autocorrelation experimental 
                     idx = (arg.subsegment_size+8)*(i-1)+1:min((arg.subsegment_size+8)*i,xobs);
                     if temp_i~= testfold
                         sobs(idx)=  temp_i*cat(2,zeros(1,8),ones(1,size(idx,2)-8));
@@ -169,6 +160,7 @@ for S_ID= S_ID_in
                     end
                 end
             end
+            %% santiy check 
             if arg.perm_an
                 temp= reshape(repmat(sobs_perm(1,:),arg.subsegment_size,1),1,size(sobs,2));
                 if max(abs(sobs-temp))~=0
@@ -179,7 +171,8 @@ for S_ID= S_ID_in
 
     end
     stim=stim.';
-   
+
+    %% testing 
     % This  should  never be actuvated the sectinon only rectrats and
     % a buck in the olds model
     if arg.zeropadd_partitions
@@ -207,7 +200,7 @@ for S_ID= S_ID_in
                         zeros(size(stim_out,1),arg.subsegment_size),...
                         stim(:,1:size(sobs,2)));
         resp_out = cat(1,resp_out,...
-                        zeros(size(resp_out,2),arg.subsegment_size),...
+                        zeros(arg.subsegment_size,size(resp_out,2)),...
                         resp(1:size(sobs,2),:));
         accepted_out=cat(1,accepted_out,accepted);
         sobs_perm_out=cat(2,sobs_perm_out,zeros(size(sobs_perm_out,1),1),sobs_perm);

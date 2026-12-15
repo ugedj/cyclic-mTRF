@@ -1,0 +1,1254 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="8in"
+   height="4.1666665in"
+   viewBox="0 0 203.2 105.83333"
+   version="1.1"
+   id="svg1"
+   inkscape:export-filename="C:\Users\kdapper\Downloads\Technical Dapper et all\Figure_5.tiff"
+   inkscape:export-xdpi="300"
+   inkscape:export-ydpi="300"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="drawing-1.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.4378367"
+     inkscape:cx="514.66205"
+     inkscape:cy="214.55844"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern2"
+       id="pattern4"
+       patternTransform="matrix(0.02096464,0,0,0.02096464,127.86383,52.584324)" />
+    <pattern
+       inkscape:collect="always"
+       xlink:href="#pattern1"
+       id="pattern3"
+       patternTransform="matrix(0.02096464,0,0,0.02096464,79.56129,47.217376)" />
+    <image
+       width="64"
+       height="64"
+       xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5vr6NoorgwuF+rc3vXueRl+X/AFHm97m5rdLbX833Ciiiu89cKKK+cq4MVivq3L7t7nkZhmH1Hl93m5r9bbW8n3Ciiivkz85Po2iiivuz9dCiivnKuDFYr6ty+7e55GYZh9R5fd5ua/W21vJ9wooor5M/OQr6Noor6zC4X6tze9e5+jZfl/1Hm97m5rdLbX833CiivnKjFYr6ty+7e4ZhmH1Hl93m5r9bbW8n3Ciiivkz85Cvo2iivrMLhfq3N717n6Nl+X/Ueb3ubmt0ttfzfcKKKK7z1z5yooor4Q/Igr6Noor6zC4X6tze9e5+jZfl/wBR5ve5ua3S21/N9wooorvPXCiivnKuDFYr6ty+7e55GYZh9R5fd5ua/W21vJ9z/9k="
+       preserveAspectRatio="none"
+       id="img0" />
+    <pattern
+       width="64"
+       height="64"
+       patternUnits="userSpaceOnUse"
+       id="pattern1"
+       overflow="hidden"
+       patternTransform="matrix(0.125 0 0 0.125 488 304)">
+      <use
+         width="100%"
+         height="100%"
+         xlink:href="#img0"
+         id="use1" />
+    </pattern>
+    <pattern
+       width="64"
+       height="64"
+       patternUnits="userSpaceOnUse"
+       id="pattern2"
+       overflow="hidden"
+       patternTransform="matrix(0.125 0 0 0.125 776 336)">
+      <use
+         width="100%"
+         height="100%"
+         xlink:href="#img0"
+         id="use2" />
+    </pattern>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       x="157.21434"
+       y="46.043354"
+       width="39.581249"
+       height="33.711147"
+       fill="#ffffff"
+       id="rect2"
+       style="stroke-width:0.167717" />
+    <path
+       d="M 186.84827,79.836852 V 46.125705"
+       stroke="#196b24"
+       stroke-width="0.503151"
+       stroke-linejoin="round"
+       stroke-miterlimit="10"
+       fill="none"
+       fill-rule="evenodd"
+       id="path2" />
+    <path
+       d="M 168.51344,79.836852 V 46.125705"
+       stroke="#000000"
+       stroke-width="0.503151"
+       stroke-linejoin="round"
+       stroke-miterlimit="10"
+       fill="none"
+       fill-rule="evenodd"
+       id="path3" />
+    <rect
+       x="73.020325"
+       y="21.55665"
+       width="54.172638"
+       height="72.118378"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#d1d1d1"
+       id="rect3" />
+    <path
+       d="M 44.679313,11.917822 44.79353,21.951019 52.295147,26.748982 52.18093,16.715785 Z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#196b24"
+       fill-rule="evenodd"
+       id="path4" />
+    <path
+       d="m 29.487829,11.328967 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#196b24"
+       fill-rule="evenodd"
+       id="path5" />
+    <path
+       d="M 24.661433,11.329135 24.77565,21.362332 32.277267,26.160295 32.16305,16.127098 Z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#196b24"
+       fill-rule="evenodd"
+       id="path6" />
+    <path
+       d="M 18.972433,11.329135 19.08665,21.362332 26.588267,26.160295 26.47405,16.127098 Z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#196b24"
+       fill-rule="evenodd"
+       id="path7" />
+    <path
+       d="m 63.12501,64.459201 h 5.256172 v -7.346497 l -0.335435,0.335434 h 3.243549 v -0.670869 h -3.578983 v 7.346498 l 0.335434,-0.335434 H 63.12501 Z m 7.828852,-6.340194 2.012606,-1.006303 -2.012606,-1.006303 z"
+       id="path8"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 175.16007,46.211073 c 0,-1.15792 0.15597,-2.096465 0.34885,-2.096465 h 5.17239 c 0.19288,0 0.34886,-0.938545 0.34886,-2.096464 0,1.157919 0.15597,2.096464 0.34885,2.096464 h 5.17239 c 0.19288,0 0.34886,0.938545 0.34886,2.096465"
+       stroke="#ff0000"
+       stroke-width="0.670869"
+       stroke-miterlimit="8"
+       fill="none"
+       fill-rule="evenodd"
+       id="path9" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(-90)"
+       id="text9"
+       x="-59.209591"
+       y="148.66855"
+       style="text-align:center;text-anchor:middle;stroke-width:0.167717"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         x="-59.209591"
+         y="148.66855">Probability</tspan><tspan
+         sodipodi:role="line"
+         x="-59.209591"
+         y="153.70006"
+         id="tspan7">Distribution</tspan></text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text10"
+       x="167.52223"
+       y="83.779716"
+       style="stroke-width:0.167717">0</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text11"
+       x="171.86443"
+       y="83.612"
+       style="stroke-width:0.167717">mean</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text12"
+       x="180.92725"
+       y="34.338215"
+       style="text-align:center;text-anchor:middle;stroke-width:0.167717"><tspan
+         sodipodi:role="line"
+         id="tspan11"
+         x="180.92725"
+         y="34.338215">Adjusted</tspan><tspan
+         sodipodi:role="line"
+         x="180.92725"
+         y="37.692551"
+         id="tspan13">Correlations</tspan><tspan
+         sodipodi:role="line"
+         id="tspan12"
+         x="180.92725"
+         y="41.04689">Coefficient</tspan></text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text13"
+       x="174.67859"
+       y="88.215561"
+       style="text-align:center;text-anchor:middle;stroke-width:0.167717"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         x="174.67859"
+         y="88.215561">Correlations</tspan><tspan
+         sodipodi:role="line"
+         x="174.67859"
+         y="93.24707"
+         id="tspan10">Coefficient</tspan></text>
+    <path
+       d="m 40.518754,11.917822 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#196b24"
+       fill-rule="evenodd"
+       id="path13" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text14"
+       x="37.702946"
+       y="24.072409"
+       style="stroke-width:0.167717">…</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text15"
+       x="22.854778"
+       y="18.931108"
+       style="stroke-width:0.167717">1</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text16"
+       x="28.804861"
+       y="18.466116"
+       style="stroke-width:0.167717">2</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text17"
+       x="33.590714"
+       y="18.730951"
+       style="stroke-width:0.167717">3</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text18"
+       x="45.738987"
+       y="3.7456148"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text19"
+       x="47.917423"
+       y="3.6642587"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text20"
+       x="48.973793"
+       y="3.635576"
+       style="stroke-width:0.167717">1</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text21"
+       x="52.829781"
+       y="2.4059236"
+       style="stroke-width:0.167717">n</text>
+    <path
+       d="M 44.466816,29.026313 44.581033,39.05951 52.08265,43.857473 51.968433,33.824276 Z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path21" />
+    <path
+       d="m 29.275331,28.437626 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path22" />
+    <path
+       d="m 24.448935,28.437626 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path23" />
+    <path
+       d="M 18.759953,28.437626 18.87417,38.470823 26.375787,43.268786 26.26157,33.235589 Z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path24" />
+    <path
+       d="m 40.306424,29.026481 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path25" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text25"
+       x="37.490448"
+       y="41.179558"
+       style="stroke-width:0.167717">…</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text26"
+       x="23.495583"
+       y="36.027573"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text27"
+       x="29.445663"
+       y="35.56258"
+       style="stroke-width:0.167717">1</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text28"
+       x="34.231514"
+       y="35.827419"
+       style="stroke-width:0.167717">2</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text29"
+       x="51.099346"
+       y="20.000269"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text30"
+       x="53.277939"
+       y="19.918856"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text31"
+       x="54.659031"
+       y="19.950136"
+       style="stroke-width:0.167717">2</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text32"
+       x="57.847363"
+       y="18.964312"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text33"
+       x="58.961109"
+       y="19.093225"
+       style="stroke-width:0.167717">1</text>
+    <path
+       d="m 23.028367,23.674081 1.710212,4.228484 -0.311115,0.125788 -1.710044,-4.228484 z m 2.092775,3.832672 -0.118912,1.495366 -1.125046,-0.992382 z"
+       id="path33"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 29.233902,23.506364 1.710212,4.228484 -0.311116,0.125788 -1.710044,-4.228485 z m 2.092774,3.832672 -0.118911,1.495366 -1.125047,-0.992382 z"
+       id="path34"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 44.496162,24.177232 1.710212,4.228485 -0.311115,0.125788 -1.710044,-4.228485 z m 2.092775,3.832672 -0.118911,1.495367 -1.125047,-0.992383 z"
+       id="path35"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 48.738736,24.407843 v 3.411032 H 22.537459 l 0.167717,-0.167718 v 2.125144 H 22.369742 V 27.48344 h 26.201276 l -0.167717,0.167717 v -3.243314 z m -25.530408,5.144891 -0.670869,1.341738 -0.670868,-1.341738 z"
+       id="path36"
+       style="stroke-width:0.167717" />
+    <path
+       d="M 45.172066,46.019918 45.286283,56.053115 52.7879,60.851078 52.673683,50.817881 Z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path37" />
+    <path
+       d="m 29.980582,45.431063 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path38" />
+    <path
+       d="m 25.154186,45.431231 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path39" />
+    <path
+       d="m 19.46522,45.431231 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path40" />
+    <path
+       d="m 41.011674,46.019918 0.114217,10.033197 7.501617,4.797963 -0.114217,-10.033197 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path41" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text41"
+       x="38.195866"
+       y="58.286709"
+       style="stroke-width:0.167717">…</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text42"
+       x="23.665041"
+       y="52.811718"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text43"
+       x="25.876308"
+       y="52.869244"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text44"
+       x="26.940323"
+       y="52.81612"
+       style="stroke-width:0.167717">1</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text45"
+       x="31.003241"
+       y="52.613277"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text46"
+       x="35.78056"
+       y="52.710613"
+       style="stroke-width:0.167717">1</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text47"
+       x="57.572697"
+       y="35.669907"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text48"
+       x="59.808826"
+       y="35.746033"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text49"
+       x="61.189915"
+       y="35.777313"
+       style="stroke-width:0.167717">3</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text50"
+       x="63.547955"
+       y="34.73761"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text51"
+       x="64.929047"
+       y="34.76889"
+       style="stroke-width:0.167717">2</text>
+    <path
+       d="m 23.699236,40.613513 1.710212,4.228485 -0.311116,0.125787 -1.710044,-4.228484 z m 2.092774,3.832672 -0.118911,1.495366 -1.125047,-0.992382 z"
+       id="path51"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 29.90477,40.445796 1.710212,4.228484 -0.311115,0.125788 -1.710044,-4.228484 z m 2.092775,3.832672 -0.118911,1.495366 -1.125047,-0.992382 z"
+       id="path52"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 45.167031,41.116664 1.710212,4.228485 -0.311115,0.125788 -1.710044,-4.228485 z m 2.092775,3.832673 -0.118912,1.495366 -1.125046,-0.992383 z"
+       id="path53"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 49.409604,41.347275 v 3.411032 H 23.208328 l 0.167717,-0.167717 v 2.125144 H 23.040611 V 44.422872 H 49.241887 L 49.07417,44.59059 v -3.243315 z m -25.530408,5.144892 -0.670868,1.341737 -0.670869,-1.341737 z"
+       id="path54"
+       style="stroke-width:0.167717" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="8.88901px"
+       transform="rotate(90)"
+       id="text54"
+       x="70.194626"
+       y="-36.145527"
+       style="stroke-width:0.167717">…</text>
+    <path
+       d="m 46.004949,83.180844 0.114217,10.03319 7.501617,4.79797 -0.114217,-10.0332 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path55" />
+    <path
+       d="m 30.813465,82.591984 0.114217,10.03319 7.501617,4.79797 -0.114217,-10.0332 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path56" />
+    <path
+       d="m 25.987069,82.592154 0.114217,10.03319 7.501617,4.79797 -0.114217,-10.0332 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path57" />
+    <path
+       d="m 20.298103,82.592154 0.114217,10.03319 7.501617,4.79797 -0.114217,-10.0332 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path58" />
+    <path
+       d="m 41.844558,83.180844 0.114217,10.03319 7.501617,4.79797 -0.114217,-10.0332 z"
+       stroke="#000000"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#7f7f7f"
+       fill-rule="evenodd"
+       id="path59" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text59"
+       x="39.028751"
+       y="95.352196"
+       style="stroke-width:0.167717">…</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text60"
+       x="27.162228"
+       y="89.916695"
+       style="stroke-width:0.167717">2</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text61"
+       x="33.683334"
+       y="89.591133"
+       style="stroke-width:0.167717">3</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(2.8581348)"
+       id="text62"
+       x="39.27758"
+       y="89.815598"
+       style="stroke-width:0.167717">4</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text63"
+       x="72.548592"
+       y="70.196266"
+       style="stroke-width:0.167717">n</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(20.062083)"
+       id="text64"
+       x="77.9422"
+       y="69.476379"
+       style="stroke-width:0.167717">1</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       transform="rotate(-90)"
+       id="text65"
+       x="-83.276566"
+       y="10.044276"
+       style="stroke-width:0.167717">Cyclic Stimulus Permutations</text>
+    <path
+       d="m 55.913172,34.806306 c 2.037763,0 3.689777,0.275392 3.689777,0.615019 v 28.120464 c 0,0.339627 1.652014,0.615019 3.689778,0.615019 -2.037764,0 -3.689778,0.275391 -3.689778,0.615019 v 28.120467 c 0,0.33962 -1.652014,0.61501 -3.689777,0.61501"
+       stroke="#000000"
+       stroke-width="0.670869"
+       stroke-miterlimit="8"
+       fill="none"
+       fill-rule="evenodd"
+       id="path65" />
+    <path
+       d="m 65.47305,21.556652 v 30.206026 h 5.910855 V 51.09181 h -5.575421 l 0.335434,0.335434 V 21.556652 Z m 5.575421,30.876895 2.012606,-1.006303 -2.012606,-1.006303 z"
+       id="path66"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 65.828778,21.556652 -9.07707,1.8e-5"
+       stroke="#000000"
+       stroke-width="0.670869"
+       stroke-miterlimit="8"
+       fill="none"
+       fill-rule="evenodd"
+       id="path67" />
+    <rect
+       x="79.561295"
+       y="41.514992"
+       width="43.941895"
+       height="5.0315146"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#196b24"
+       id="rect67" />
+    <rect
+       x="79.561295"
+       y="47.217373"
+       width="43.941895"
+       height="5.0315146"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="url(#pattern1)"
+       id="rect68"
+       style="fill:url(#pattern3)" />
+    <rect
+       x="79.561295"
+       y="35.477173"
+       width="43.941895"
+       height="5.0315146"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect69" />
+    <text
+       fill="#ffffff"
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text69"
+       x="87.710083"
+       y="38.73951"
+       style="stroke-width:0.167717">ICA of EEG data</text>
+    <rect
+       x="80.567596"
+       y="76.903313"
+       width="18.952038"
+       height="13.585089"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect70" />
+    <text
+       fill="#ffffff"
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text70"
+       x="82.59951"
+       y="84.953735"
+       style="stroke-width:0.167717">Training</text>
+    <rect
+       x="103.88028"
+       y="76.903313"
+       width="19.790625"
+       height="13.752807"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="#e97132"
+       id="rect71" />
+    <text
+       fill="#ffffff"
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.02521px"
+       id="text71"
+       x="110.43282"
+       y="85.12146"
+       style="stroke-width:0.167717">Test</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="3.18663px"
+       id="text72"
+       x="77.944"
+       y="32.625984"
+       style="stroke-width:0.167717">Data alignment</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text73"
+       x="181.3958"
+       y="83.612"
+       style="stroke-width:0.167717">observed</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="3.18663px"
+       id="text74"
+       x="77.613091"
+       y="57.615841"
+       style="stroke-width:0.167717">Artifact rejection</text>
+    <text
+       fill="#ffffff"
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text75"
+       x="84.688072"
+       y="50.57172"
+       style="stroke-width:0.167717">permuted stimulus part</text>
+    <path
+       d="m 81.338253,70.395215 7.795158,5.767457 -0.199416,0.269689 -7.795325,-5.767457 z m 7.91474,5.229924 0.67959,1.337376 -1.477588,-0.258787 z"
+       fill="#156082"
+       id="path75"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 83.199243,70.4088 8.720453,8.330175 -0.231617,0.242519 -8.720621,-8.330175 z m 8.906284,7.811929 0.506841,1.411843 -1.433646,-0.441599 z"
+       fill="#156082"
+       id="path76"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 85.398182,70.429932 4.117792,5.535337 -0.269186,0.200254 -4.117624,-5.535336 z m 4.387984,5.055666 0.262478,1.476917 -1.339054,-0.676068 z"
+       fill="#156082"
+       id="path77"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 87.262023,70.462469 2.380242,5.409046 -0.30709,0.13518 -2.380074,-5.409046 z m 2.750561,5.001661 -0.07363,1.498385 -1.154398,-0.957832 z"
+       fill="#156082"
+       id="path78"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 90.873093,70.502377 -0.894128,5.343041 0.330834,0.05536 0.894128,-5.34304 z m -1.35347,5.039456 0.440214,1.434066 0.883122,-1.212612 z"
+       fill="#156082"
+       id="path79"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 92.841221,70.458526 -2.556331,5.42114 0.303383,0.143063 2.556342,-5.421137 z m -2.916051,5.004279 0.03452,1.49971 1.179069,-0.927459 z"
+       fill="#156082"
+       id="path80"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 94.780682,70.434691 -3.819892,5.526049 0.275928,0.190745 3.819892,-5.526058 z m -4.106622,5.056005 -0.211088,1.485186 1.314801,-0.72224 z"
+       fill="#156082"
+       id="path81"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 96.787952,70.407151 -6.122965,5.685046 0.228246,0.245823 6.122953,-5.685053 z m -6.301433,5.164167 -0.5268,1.404581 1.439735,-0.421323 z"
+       fill="#156082"
+       id="path82"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 100.77584,70.38569 -9.939044,5.876757 0.17072,0.288742 9.939044,-5.876761 z m -10.002625,5.329831 -0.813512,1.260378 1.496406,-0.105427 z"
+       fill="#156082"
+       id="path83"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 104.65337,70.376307 -13.735534,5.985764 0.134006,0.307509 13.735528,-5.985769 z m -13.731543,5.435165 -0.962009,1.151043 1.498033,0.07898 z"
+       fill="#156082"
+       id="path84"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 106.61443,70.373574 -15.671888,6.043541 0.12069,0.312961 15.671898,-6.043532 z m -15.644265,5.493614 -1.010495,1.108711 1.493269,0.143163 z"
+       fill="#156082"
+       id="path85"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 108.57462,70.371525 -17.612752,6.080928 0.109519,0.31707 17.612713,-6.08093 z m -17.565624,5.532342 -1.049238,1.072032 1.487148,0.196246 z"
+       fill="#156082"
+       id="path86"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 115.00464,70.367618 -24.0037,6.16757 0.08352,0.324868 24.00366,-6.167556 z m -23.912462,5.624603 -1.132426,0.983678 1.466351,0.315845 z"
+       fill="#156082"
+       id="path87"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 116.96215,70.366895 -25.953491,6.173694 0.07765,0.326327 25.953461,-6.173693 z m -25.852357,5.632454 -1.150037,0.963166 1.460481,0.342143 z"
+       fill="#156082"
+       id="path88"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 118.47506,70.533936 -27.458861,6.00823 0.07161,0.327686 27.458951,-6.008234 z m -27.348,5.468902 -1.167311,0.942168 1.454107,0.368575 z"
+       fill="#156082"
+       id="path89"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 120.87591,70.365865 -29.85568,6.217861 0.06826,0.32839 29.85582,-6.217863 z m -29.739452,5.67969 -1.176703,0.930344 1.45025,0.3832 z"
+       fill="#156082"
+       id="path90"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 89.1636,70.367709 23.55856,6.15002 -0.0847,0.324701 -23.558725,-6.15002 z m 23.46933,5.606785 1.12874,0.988021 -1.46769,0.310277 z"
+       fill="#e97132"
+       id="path91"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 98.915514,70.376263 13.841866,6.000919 -0.1335,0.307761 -13.841869,-6.001087 z m 13.836836,5.450472 0.96403,1.149198 -1.49788,0.08185 z"
+       fill="#e97132"
+       id="path92"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 110.73974,70.456599 2.6506,5.440745 -0.30155,0.14692 -2.6506,-5.440744 z m 3.00499,5.019271 -0.0154,1.500063 -1.19063,-0.912382 z"
+       fill="#e97132"
+       id="path93"
+       style="stroke-width:0.167717" />
+    <path
+       d="m 122.81918,70.392996 -8.22657,5.801441 0.19331,0.274134 8.22658,-5.801449 z m -8.33379,5.261375 -0.70988,1.321528 1.48314,-0.225026 z"
+       fill="#e97132"
+       id="path94"
+       style="stroke-width:0.167717" />
+    <text
+       fill="#ffffff"
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="2.68347px"
+       id="text94"
+       x="88.751305"
+       y="44.869335"
+       style="stroke-width:0.167717">intact stimulus part</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.52836px"
+       id="text95"
+       x="77.939636"
+       y="27.594469"
+       style="stroke-width:0.167717">M</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.52836px"
+       id="text96"
+       x="81.461693"
+       y="27.594469"
+       style="stroke-width:0.167717">-</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.52836px"
+       id="text97"
+       x="82.724106"
+       y="27.594469"
+       style="stroke-width:0.167717">TRF model</text>
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="4.52836px"
+       id="text98"
+       x="150.61264"
+       y="28.467699"
+       style="stroke-width:0.167717">Statistical analysis</text>
+    <path
+       d="m 128.70242,55.016223 h 10.39846 v -2.096464 l 4.19293,4.192928 -4.19293,4.192929 v -2.096464 h -10.39846 z"
+       stroke="#042433"
+       stroke-width="0.335434"
+       stroke-miterlimit="8"
+       fill="url(#pattern2)"
+       fill-rule="evenodd"
+       id="path98"
+       style="fill:url(#pattern4)" />
+    <path
+       d="M 175.21709,79.836852 V 46.125705"
+       stroke="#7f7f7f"
+       stroke-width="0.503151"
+       stroke-linejoin="round"
+       stroke-miterlimit="10"
+       fill="none"
+       fill-rule="evenodd"
+       id="path99" />
+    <path
+       d="m 157.21215,79.417224 0.45082,-1.68e-4 h 0.45066 l 0.45082,-3.36e-4 0.45066,-5.03e-4 0.45082,-6.71e-4 0.45066,-0.0012 0.45082,-0.0022 0.45066,-0.0034 0.45082,-0.0055 0.45066,-0.0087 0.45082,-0.01358 0.45066,-0.02113 0.45082,-0.03153 0.45066,-0.04713 0.45082,-0.06843 0.45066,-0.09828 0.45082,-0.138199 0.45066,-0.19103 0.45082,-0.259458 0.45116,-0.346001 0.45116,-0.453004 0.44948,-0.582314 0.45116,-0.734433 0.45116,-0.908692 0.45116,-1.102069 0.44948,-1.310374 0.45116,-1.525723 0.45116,-1.738891 0.44948,-1.937972 0.45116,-2.109379 0.45116,-2.239191 0.45116,-2.313323 0.44948,-2.319528 0.45116,-2.248081 0.45116,-2.093781 0.45116,-1.855454 0.45116,-1.53847 0.44948,-1.15272 0.45116,-0.714307 0.45116,-0.241848 0.44948,0.241848 0.45116,0.714307 0.45116,1.15272 0.45116,1.53847 0.45116,1.855454 0.44948,2.093781 0.45116,2.248081 0.45116,2.319528 0.45115,2.313323 0.44949,2.239191 0.45116,2.109379 0.45116,1.937972 0.44948,1.738891 0.45116,1.525723 0.45116,1.310374 0.45115,1.102069 0.45116,0.908692 0.44949,0.734433 0.45115,0.582314 0.45116,0.453004 0.44949,0.346001 0.45116,0.259458 0.45115,0.19103 0.45116,0.138199 0.45116,0.09828 0.44948,0.06843 0.45116,0.04713 0.45116,0.03153 0.44948,0.02113 0.45116,0.01358 0.45116,0.0087 0.45116,0.0055 0.44948,0.0034 0.45116,0.0022 0.45116,0.0012 0.45116,6.71e-4 0.45116,5.03e-4 0.44948,3.36e-4 h 0.45116 l 0.45116,1.68e-4"
+       stroke="#7f7f7f"
+       stroke-width="1.0063"
+       stroke-linejoin="round"
+       stroke-miterlimit="10"
+       fill="none"
+       fill-rule="evenodd"
+       id="path100" />
+    <path
+       d="m 157.12815,79.731117 h 39.74894"
+       stroke="#000000"
+       stroke-width="0.503151"
+       stroke-linejoin="round"
+       stroke-miterlimit="10"
+       fill="none"
+       fill-rule="evenodd"
+       id="path101" />
+    <path
+       d="M 157.28192,79.669135 V 46.293422"
+       stroke="#000000"
+       stroke-width="0.503151"
+       stroke-linecap="square"
+       stroke-linejoin="round"
+       stroke-miterlimit="10"
+       fill="none"
+       fill-rule="evenodd"
+       id="path102" />
+    <rect
+       x="80.483734"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect102" />
+    <rect
+       x="82.160912"
+       y="60.886318"
+       width="2.1803229"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect103" />
+    <rect
+       x="84.341232"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect104" />
+    <rect
+       x="86.353836"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect105" />
+    <rect
+       x="88.19873"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#e97132"
+       id="rect106" />
+    <rect
+       x="90.211334"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect107" />
+    <rect
+       x="92.223938"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect108" />
+    <rect
+       x="94.068825"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect109" />
+    <rect
+       x="96.081436"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect110" />
+    <rect
+       x="97.926323"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#e97132"
+       id="rect111" />
+    <rect
+       x="99.938927"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect112" />
+    <rect
+       x="103.79642"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect113" />
+    <rect
+       x="105.80904"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect114" />
+    <rect
+       x="107.82163"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect115" />
+    <rect
+       x="109.66653"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#e97132"
+       id="rect116" />
+    <rect
+       x="101.95153"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#747474"
+       id="rect117" />
+    <text
+       font-family="Aptos, Aptos_MSFontService, sans-serif"
+       font-weight="400"
+       font-size="1.84489px"
+       id="text117"
+       x="111.9832"
+       y="66.504852"
+       style="stroke-width:0.167717">…</text>
+    <rect
+       x="114.19489"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect118" />
+    <rect
+       x="116.2075"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect119" />
+    <rect
+       x="118.05238"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect120" />
+    <rect
+       x="120.06498"
+       y="60.886318"
+       width="2.0126059"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#156082"
+       id="rect121" />
+    <rect
+       x="122.07759"
+       y="60.886318"
+       width="1.8448887"
+       height="9.7275944"
+       stroke="#042433"
+       stroke-width="0.223622"
+       stroke-miterlimit="8"
+       fill="#e97132"
+       id="rect122" />
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-function [stim_data_all,stim_dis] = kd_aligne_stim_to_neural(stim,neural,conf,S_ID)
+function [stim_data_all,stim_dis] = kd_aligne_stim_to_neural(stim,neural,conf,S_ID,ID)
 %% This function aligns the stimulus to the neural data.
 % Either by resamplining ther time trace of the stimulus to to the
 % sample rate of the neural stimulus or by replacing
@@ -30,7 +30,16 @@ function [stim_data_all,stim_dis] = kd_aligne_stim_to_neural(stim,neural,conf,S_
 % the function does not check for aliasing here.
 
 
-
+if conf.merge_stories
+    index_S_names_temp=[];
+    for i=conf.index_S_names
+        index_S_names_temp=...
+            unique([index_S_names_temp,...
+                    conf.merge_stories_def.(['SM' num2str(i)])]);
+    end
+else
+    index_S_names_temp=conf.index_S_names;
+end
 
 %--------------------------------------------------------------------------
 %% set defaults used for lamda simulation
@@ -40,11 +49,12 @@ function [stim_data_all,stim_dis] = kd_aligne_stim_to_neural(stim,neural,conf,S_
 % the first section creates dummy variables for the neural data to ensure 
 % format compatibility between the two situations.
 
+
 if size(neural,1)==0
    % no neural mean the analysis is hanadling a simulation 
-    neural.stories=1:6;
+    neural.stories=1:100;
     neural.fs=conf.fs;
-    for ii_story= intersect(conf.index_S_names,neural.stories   )
+    for ii_story= intersect(index_S_names_temp,neural.stories   )
 
         if strcmp(stim{1}.type,'time_trace');
             tmax=size(stim{1}.(['S' num2str(ii_story)]),1);
@@ -67,7 +77,7 @@ end
 %% main function 
 %--------------------------------------------------------------------------
 
-for ii_story= intersect(conf.index_S_names,neural.stories   )
+for ii_story= intersect(index_S_names_temp,neural.stories   )
     %% configureing the output struct
     stim_data_all.(['S' num2str(ii_story)])=[];
     stim_dis.(['S' num2str(ii_story)])={};
@@ -128,7 +138,9 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
                     temp=round((m.feval(time_neural)+1)*stim{i}.fs);
                     stim_data_inter=stim_data(:,temp);
                 catch
+                    disp(ID)
                     disp('aligmenet has fails')
+                   
                 end
             
             case 'event'
@@ -155,6 +167,31 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
                 stim_data_inter(:,ti)=x;
                 stim_data_fist= stim_data_fist(1:cn, 11:(10+size(neural.data{ii_story},1)));
                 stim_data_inter= stim_data_inter(1:cn, 11:(10+size(neural.data{ii_story},1)));
+                
+                if isfield(conf,"eventmap")
+                    if ~strcmp(conf.eventmap(i),'nan')
+                        load(conf.eventmap{i})
+                        
+
+                        tmin=map.tmin/1000;
+                        tmax=map.tmax/1000;
+                        fs=map.fs;
+                        
+                        index_tmin=floor(tmin*fs);
+                        index_tmax=ceil(tmax*fs);
+
+
+                        xlag=lagGen( stim_data_fist.',[index_tmin:index_tmax],1,1);
+                        stim_data_fist=(xlag*map.(['S' num2str(ii_story)])).';
+
+                        xlag=lagGen( stim_data_inter.',[index_tmin:index_tmax],1,1);
+                        stim_data_inter=(xlag*map.(['S' num2str(ii_story)])).';
+
+                    
+
+
+                    end
+                end
              
             
         end
@@ -168,10 +205,23 @@ for ii_story= intersect(conf.index_S_names,neural.stories   )
         end
 
         %Detrending the data.
-        switch conf.detrend_type_stim
-            case 'movmean'
-                stim_data =stim_data- movmean(stim_data.',conf.detrend_window_size).';
+        if size(conf.detrend_type_stim,1) ==1 && iscell(conf.detrend_type_stim )
+            conf.detrend_type_stim=conf.detrend_type_stim{1}
+        end
 
+        if ~iscell(conf.detrend_type_stim )
+            switch conf.detrend_type_stim
+                case 'movmean'
+                    stim_data =stim_data- movmean(stim_data.',conf.detrend_window_size).';
+
+            end
+        else
+           switch conf.detrend_type_stim{i}
+                case 'movmean'
+                    stim_data =stim_data- movmean(stim_data.',conf.detrend_window_size).';
+                case 'mean'
+                    stim_data =stim_data- mean(stim_data,2);
+           end
         end
 
 
@@ -201,6 +251,17 @@ end
         temp(jj)=stim_data_all.(['S' num2str(conf.index_S_names(jj)) '_mean_corr']);
     end
     stim_data_all.([S_ID '_mean_corr'])= mean(temp);
+    if conf.merge_stories
+        for i=conf.merge_stories_list
+            stim_data_all.(['SM' num2str(i)])=[];
+            for ii =conf.merge_stories_def.(['SM' num2str(i)])
+                stim_data_all.(['SM' num2str(i)])=cat(2,...
+                    stim_data_all.(['SM' num2str(i)]),...
+                    stim_data_all.(['S' num2str(ii)]));
+            end
+
+        end
+    end
  
 
 

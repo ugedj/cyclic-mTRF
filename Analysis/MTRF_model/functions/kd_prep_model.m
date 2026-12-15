@@ -35,28 +35,30 @@ for i=1:size(stim,2)
         if isfield(conf_model,'stimband')
             n_s_c=size(conf_model.stimband{i},2);
         else
-            n_s_c= n_s_c+size(stim{i}.S1(1).vector,2);
+
+            if isfield(conf_model,"eventmap")
+                if ~strcmp(conf_model.eventmap(i),'nan')
+                    load(conf_model.eventmap{i})
+                    n_s_c=n_s_c+size(map.S1,2);
+                else
+                    n_s_c= n_s_c+size(stim{i}.S1(1).vector,2);
+                end
+            else
+                n_s_c= n_s_c+size(stim{i}.S1(1).vector,2);
+            end
         end
+        
     end
 end
+%
 % Adjusting the permutation parameter values in case the analysis is done 
 % with decomposing the input space. This feature is currently experimental.
 
-if conf_model.corr_correction_mtrf
-    N_inputs=size(stim,2)+1;
-    nl(i+1)=n_s_c;
-    temp= ones(1,n_s_c);
-    for i=1:size(stim,2)
-        temp(conf_model.independent_channel{i}+nl(i))=...
-            zeros(1,size(conf_model.independent_channel{i},2));
-    end
-    conf_model.independent_channel=~temp;
+ nl(i+1)=n_s_c;
+     N_inputs=size(stim,2);
+   
 
-    n_s_c=n_s_c+ sum(temp) ; 
-else
-    N_inputs=size(stim,2);
-    conf_model.independent_channel=logical(ones(1,n_s_c));
-end
+
 
 
 %% Computing an index array indicating which of the stimulus channels will 
@@ -72,18 +74,8 @@ if conf_model.perm_an
             zeros(1,size(conf_model.perm_fixed_channel{i},2));
     end
 
-    N=sum(~conf_model.independent_channel);
-    % adjustment for stimulus decompensation
-    switch conf_model.corr_correction_mtrf_replace
-        case 'remove'
-            temp=temp(1:nl(N_inputs));
-        case 'replace'
-            temp=temp([find(~conf_model.independent_channel),...
-                (nl(N_inputs)+1):n_s_c]);
-        case 'append'
-            % falls throught
-    end
-
+   
+    conf_model.perm_fixed_channel_temp= conf_model.perm_fixed_channel
     conf_model.perm_shuffel_channel=logical(temp);
     conf_model.perm_fixed_channel=~temp;
 else
@@ -93,7 +85,14 @@ end
 
 %%  decomposing the input space (experimenetla feature)
 if conf_model.corr_correction_mtrf
-    conf_model=kd_corr_correction_mtrf(stim,conf_model)    
+    if ~isfield (conf_model,'independent_channel_sub')
+        conf_model=kd_corr_correction_mtrf(stim,conf_model,nl);
+    else
+        conf_model=kd_corr_correction_mtrf_sub(stim,conf_model,nl);
+    end
+
+else
+     conf_model.independent_channel=logical(ones(1,n_s_c));
 end
 
 %%  Simulating ride parameter(lambda) 
@@ -110,9 +109,12 @@ if strcmp(conf_model.lambdas_mode, "simulation")
     figure
     hold on
     for f=fields(lamda_model).'
-        plot(conf_model.lambdas, mean(lamda_model.(f{1}),2))
-        xscale log
+        %plot(conf_model.lambdas, mean(lamda_model.(f{1}),2))
+        %xscale log
+        plot( mean(lamda_model.(f{1}),2))
+     ylim([0,1])
     end
+    drawnow;
 else
     % catches cases without permuation analysis 
     lamda_model=[];

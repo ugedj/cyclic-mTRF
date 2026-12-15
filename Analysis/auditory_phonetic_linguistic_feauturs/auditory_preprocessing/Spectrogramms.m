@@ -58,9 +58,42 @@ SPEC.type='time_trace';
 SPEC.lable=label;
 save([path_out '\' label '_' num2str(2*f_low)],'SPEC')
 
+%%
 
+figure 
+plot([6.81*1e5:7.4*1e5],X(6.81*1e5:7.4*1e5,1))
+xlim([6.81*1e5,7.4*1e5])
+load("C:\Users\kdapper\Documents\GitHub\cyclic-mTRF\Data\auditory_phonetic_linguistic_feauturs\Montreal_forced_aligner\Phon_featur_V1.mat")
+temp=[stim.S6.latency]
 
+temp= (temp>(6.81*1e5/480)) + (temp< (7.4*1e5/480))
+index=find(temp==2)
+ ylim([-0.3 , 0.3])
+temp=[stim.S6.latency]
 
+label={stim.S6.lable_simpel};
+label=label(index)
+[label{:}]
+for i=1:size(index,2)
+xline(temp(index(i))*480)
+
+x=temp(index(i))*480
+
+text(x,-0.25,['  /' label{i}{1} '/' ])
+end
+%%
+
+fig= figure 
+f=gammaFiltBank.getCenterFrequencies.^(1/2)
+
+heatmap((f(19:-1:1).*spec_T(6.81*1e5:100:7.4*1e5,19:-1:1)).')
+grid off
+colormap(parula)
+
+exportgraphics(gcf, 'heatmap.pdf', 'ContentType','vector');
+saveas(fig ,'Spec.pdf')
+
+%set(gca, 'Scale', 'log')
 
 
 
