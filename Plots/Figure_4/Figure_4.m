@@ -13,10 +13,10 @@ index=logical(reshape(x,6,28));
 
 
 
-ki=[1, 1 ,1]%[2,1,3 ]
+ki=[2,1,3 ];
 for k=[1,2,3]
 
-path=['..\..\Data\model\\new_mtrf_v2\Speaker_modelV2\No_speaker_model\' ...
+path=['..\..\Data\model\new_mtrf_v2\Speaker_modelV2\No_speaker_model\' ...
     'No_speaker_model_fixed_chan_' num2str(ki(k))]
 
 

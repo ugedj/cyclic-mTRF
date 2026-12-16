@@ -29,9 +29,9 @@ nexttile
     index_S=[1:28]
 
 for k=1:3
-       temp_path=['..\..\Data\old_mtrf_v2\Figure_old_audio_vs_phonems_V2\Figure_old_audio_vs_phonems_V2_stimpath_'...
+      temp_path=['..\..\Data\model\old_v2\Figure_old_audio_vs_phonems_V2\Figure_old_audio_vs_phonems_V2_stimpath_' ...
            num2str(k)] ;
-
+    
     load([temp_path...
         '\rAll.mat'])
 
@@ -168,7 +168,8 @@ for k=1:3
 
 
 
-path=['..\..\Data\new_mtrf_v2\No_speaker_model\' ...
+
+path=['..\..\Data\model\new_mtrf_v2\Speaker_modelV2\No_speaker_model\' ...
     'No_speaker_model_fixed_chan_' num2str(k)]
 
             load([path '\rAll.mat'])
@@ -319,8 +320,7 @@ index=logical(reshape(x,6,28))
 
 
 for k=1:3
-path=['..\..\Data\new_mtrf_v2\No_speaker_model_eval_eeg\' ...
-    'No_speaker_model_eval_eeg_fixed_chan_' num2str(k)]
+path=['..\..\Data\model\new_mtrf_v2\Speaker_modelV2\No_speaker_model_eval_eeg\No_speaker_model_eval_eeg_fixed_chan_' num2str(k)]
 
             load([path '\rAll.mat'])
             load([path '\lamda_model.mat'])

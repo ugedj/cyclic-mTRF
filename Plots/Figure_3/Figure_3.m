@@ -12,22 +12,14 @@ for k=1:4
 
     if k==1
 
-        temp_path=['..\..\Data\old_mtrf_v2\' ...
-            'Segmentaion\' ...
-            'Segmentaion_partitiontype_standard']
+        temp_path=['..\..\Data\model\old_v2\Segmentaion\Segmentaion_partitiontype_standard']
 
     elseif k==2
-              temp_path=['..\..\Data\old_mtrf_v2\' ...
-            'Segmentaion\' ...
-            'Segmentaion_partitiontype_multiwindow_denoise'] ;
+              temp_path=['..\..\Data\model\old_v2\Segmentaion\Segmentaion_partitiontype_multiwindow_denoise'] ;
     elseif k==3
-        temp_path=['..\..\Data\old_mtrf_v2\' ...
-            'ICA_SegmentaionV2\' ...
-            'ICA_SegmentaionV2_partitiontype_standard'] ;
+        temp_path=['..\..\Data\model\old_v2\ICA_SegmentaionV2\ICA_SegmentaionV2_partitiontype_standard'] ;
     else
-        temp_path=['..\..\Data\old_mtrf_v2\' ...
-            'ICA_SegmentaionV2\' ...
-            'ICA_SegmentaionV2_partitiontype_multiwindow_denoise'] ;
+        temp_path=['..\..\Data\model\old_v2\ICA_SegmentaionV2\ICA_SegmentaionV2_partitiontype_multiwindow_denoise'] ;
     end
 
 

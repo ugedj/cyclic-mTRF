@@ -18,7 +18,7 @@ for k=1:3
 
 
 
-       temp_path=['..\..\Data\old_mtrf_v2\Figure_old_audio_vs_phonems_V2\Figure_old_audio_vs_phonems_V2_stimpath_' ...
+       temp_path=['..\..\Data\model\old_v2\Figure_old_audio_vs_phonems_V2\Figure_old_audio_vs_phonems_V2_stimpath_' ...
            num2str(k)] ;
     
 

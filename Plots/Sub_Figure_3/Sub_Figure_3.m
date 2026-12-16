@@ -16,8 +16,8 @@ index=logical(reshape(x,6,28))
 ki=[2,1,3 ]
 for k=[1,2,3]
 
-path=['..\..\Data\new_mtrf_v2\No_speaker_model_eval_eeg\' ...
-    'No_speaker_model_eval_eeg_fixed_chan_' num2str(ki(k))]
+path=['..\..\Data\model\new_mtrf_v2\Speaker_modelV2\No_speaker_model_eval_eeg\No_speaker_model_eval_eeg_fixed_chan_'... 
+ num2str(ki(k))]
 
 
             load([path '\rAll.mat'])
