@@ -53,7 +53,7 @@ for iiSub = Sub                  % for each subject
             catch
                 try
                     temp_name=strcat(PI.(sprintf( 'sub%03d', iiSub )).ParticipantID);
-                    rawFileName = [temp_name '\eeg\'  temp_name  '-task-aktiv_listening_eeg.bdf'];
+                    rawFileName = [temp_name '\eeg\'  temp_name  '_task-listening_eeg.bdf'];
 
                 catch
                     rawFileName = char(sprintf( 'Sub%d.bdf', iiSub ));
@@ -92,6 +92,7 @@ for iiSub = Sub                  % for each subject
             events = struct2table(EEG.event);
             if sum(strcmp(events.type,'condition 32'))==sum(Trig_fix.Triger_per_story)
                 events=events(strcmp(events.type,'condition 32'),:)
+                events.duration = zeros(height(events),1);
                 iie = 0;
                 iis = 0;
                 for f=Trig_fix.audiofiles
@@ -100,7 +101,8 @@ for iiSub = Sub                  % for each subject
                         iie=iie+1;
                         temp_event=split(f{1},'.')
                         temp_event=[temp_event{1} '_trigger_' num2str(jj)]
-                        events(iie,:).type{1}=temp_event ;
+                        events(iie,:).type{1}=temp_event 
+                        events(iie,:).duration=0;
                     end
                 end
                 events.latency
@@ -109,7 +111,10 @@ for iiSub = Sub                  % for each subject
             else
                 x=1
             end
-            save_path= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_task-aktiv_listening_events.tsv',iiSub,iiSub)]
+
+           events = movevars(events, 'duration', 'Before', 1);
+           events = movevars(events, 'onset', 'Before', 1);
+            save_path= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_task-listening_events.tsv',iiSub,iiSub)]
             writetable(events, save_path, ...
                 'FileType', 'text', 'Delimiter', '\t');
       
@@ -146,7 +151,7 @@ for iiSub = Sub                  % for each subject
             % Save as TSV
            
             save_path= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_task-listening_channels.tsv',iiSub,iiSub)]
-            writetable(T, save_path, ...
+            writetable(T(1:64,:), save_path, ...
                 'FileType', 'text', ...
                 'Delimiter', '\t');
 
@@ -167,14 +172,46 @@ for iiSub = Sub                  % for each subject
 
             % Save TSV
           
-            save_path= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_task-listening_electrodes.tsv',iiSub,iiSub)]
+            save_path= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_electrodes.tsv',iiSub,iiSub)]
             writetable(T, save_path, ...
                 'FileType', 'text', ...
                 'Delimiter', '\t');
+        %%
+                coordsystem.EEGCoordinateSystem = 'Other';
+                coordsystem.EEGCoordinateUnits = 'mm';
+                coordsystem.EEGCoordinateSystemDescription = ...
+                    'Cartesian electrode coordinates exported from EEGLAB.';
+                
+                % Convert structure to JSON
+                jsonText = jsonencode(coordsystem, PrettyPrint=true);
+                
+                % Save JSON file
 
+                filename= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_coordsystem.json',iiSub,iiSub)];
+                fid = fopen(filename, 'w');
+                fprintf(fid, '%s', jsonText);
+                fclose(fid);
 
-
-
+%%
+         clear events
+            % events.onset.Description = 'Event onset';
+            % events.onset.Units = 'smaple';
+            % 
+            % events.duration.Description = 'Event duration';
+            % events.duration.Units = 'smaple';
+            % 
+            events.edftype.Description = ...
+                'Original event type from the EEG recording file.';
+            events.urevent.Description = ...
+                'Original urevent type from the EEG recording file.';
+            jsonText = jsonencode(events, PrettyPrint=true);
+            
+           filename= [rawEEGPath sprintf('\\sub-%03d\\eeg\\sub-%03d_task-listening_events.json',iiSub,iiSub)];
+           
+            fid = fopen(filename, 'w');
+            fprintf(fid, '%s', jsonText);
+            fclose(fid);
+            
 
 
         case "fif"

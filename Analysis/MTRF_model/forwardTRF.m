@@ -32,7 +32,7 @@ for Model_name=Model_name_L
     % loops diffent settings files
     
     conf_model_a=kdsetup_model(Model_name{1}); 
-    for i=  1:2 %1:size(conf_model_a,2)
+    for i=  1:size(conf_model_a,2)
         % loops diffent moddels in the same setting files
 
         tic
