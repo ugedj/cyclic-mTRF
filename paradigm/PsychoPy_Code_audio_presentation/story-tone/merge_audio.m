@@ -2,8 +2,22 @@ clear all
 
 f=dir()
 f=f([f.isdir].')
+
+if size(f,1)<4
+f=dir()
+f=f(contains({f.name}, '.zip'))
+for fs=f.'
+unzip(fs.name)
+
+end
+end
+f=dir()
+f=f([f.isdir].')
+
+
 fs=f(contains({f.name},"story"))
 ft=f(contains({f.name},"trigger"))
+
 
 
 %% load trigger
