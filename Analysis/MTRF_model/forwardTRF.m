@@ -51,7 +51,11 @@ for Model_name=Model_name_L
                 % If memory is not properly utilized
 
                 iiSub=conf_model.Sub(iiSub_l);
-                ID=['Sub' num2str(iiSub)];
+                if ~isfield(conf_model,'Sub_prefix')
+                    ID=['Sub' num2str(iiSub)];
+                else
+                    ID= sprintf(conf_model.Sub_prefix, iiSub);
+                end
                 [rAll_temp,rAll_val_temp,modelAll_temp,accepted_temp]=...
                     kd_setup_structs(conf_model);
                 % load ICA martix
@@ -103,7 +107,11 @@ for Model_name=Model_name_L
                 % If memory is not properly utilized
 
                 iiSub=conf_model.Sub(iiSub_l);
-                ID=['Sub' num2str(iiSub)];
+                if ~isfield(conf_model,'Sub_prefix')
+                    ID=['Sub' num2str(iiSub)];
+                else
+                    ID= sprintf(conf_model.Sub_prefix, iiSub);
+                end
                 [rAll_temp,rAll_val_temp,modelAll_temp,accepted_temp]=...
                     kd_setup_structs(conf_model);
                 % load ICA martix

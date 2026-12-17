@@ -234,9 +234,8 @@ for i_perm=1:conf_model.perm_N
                     xtt=[];
                 for j = 1:size(lambda,2)
                     % Fit linear model
-                    warning('off')
                     w = (Cxx + lambda(j)*M)\Cxy;
-                    warning('on')
+              
                     % Predict output
                     
                     %shuufel channel
@@ -276,6 +275,14 @@ for i_perm=1:conf_model.perm_N
         [r(i_perm,:),err(i_perm,:)] =...
         mTRFevaluate(yt*mix.',pred*mix.',...
         'corr','Pearson','error','mse');
+
+        if conf_model.back_projection_save_ICA
+
+           [r_ICA(i_perm,:),err(i_perm,:)] =...
+            mTRFevaluate(yt,pred,...
+            'corr','Pearson','error','mse');
+        end
+
    else
     [r(i_perm,:),err(i_perm,:)] =...
         mTRFevaluate(yt,pred,...
@@ -285,8 +292,6 @@ for i_perm=1:conf_model.perm_N
    if conf_model.r_t_flag
        n_chan=(size(w,1)-1)/nlags;
         
-
-
        index_time=cat(2,[0], reshape(ones(n_chan,1)*[1:nlags],1,[]) );
        for it=1:6
            for i=1:(nlags+1-it)
@@ -298,11 +303,19 @@ for i_perm=1:conf_model.perm_N
                if conf_model.back_projection
                    [r_temp,~]=mTRFevaluate(yt*mix.',pred_temp*mix.',...
                        'corr','Pearson','error','mse');
+                    if conf_model.back_projection_save_ICA
+                       [r_temp_ICA,~]=mTRFevaluate(yt,pred_temp,...
+                       'corr','Pearson','error','mse');
+                    end
                else
                    [r_temp,~]=mTRFevaluate(yt,pred_temp,...
                        'corr','Pearson','error','mse');
                end
                r_t(i_perm,i,it)= mean(r_temp);
+               if conf_model.back_projection_save_ICA
+                   r_t_ICA(i_perm,i,it)= mean(r_temp_ICA);
+               end
+
                if conf_model.r_t_chan_flag
                     r_t_chan(i_perm,i,it,:)= r_temp;
                end
@@ -340,7 +353,11 @@ if conf_model.r_t_flag
  if conf_model.r_t_chan_flag
      modelAll.r_t_chan=r_t_chan;
  end
+ if conf_model.back_projection_save_ICA
+     modelAll.r_t_ICA=r_t_ICA;
+ end
 end
+
  %% Configuring output.
 
     rAll_val=r;
@@ -349,6 +366,10 @@ end
               rAll=reshape(mean(stats.r(:,:,:,:),2),size(stats.r,1,3,4));
             otherwise
                 rAll=r;
+                 if conf_model.back_projection_save_ICA
+                     modelAll.r_ICA=r_ICA;
+                 end
+                
         end
 
 end
